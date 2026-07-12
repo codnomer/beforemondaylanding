@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO ===== -->
+  <title>Black Monday — the story behind Before Monday</title>
+  <meta name="description" content="On 19 October 1987 the markets fell 22.6% in a single day. The real lesson wasn't about the stock market — it was about knowing your number before your Monday comes. This is the story behind Before Monday." />
+  <link rel="canonical" href="https://beforemonday.app/story.html" />
+  <link rel="alternate" hreflang="en" href="https://beforemonday.app/story.html" />
+  <link rel="alternate" hreflang="tr" href="https://beforemonday.app/story.html?lang=tr" />
+  <link rel="alternate" hreflang="x-default" href="https://beforemonday.app/story.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0E0D11" id="metaTheme" />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Before Monday" />
+  <meta property="og:title" content="Black Monday — the story behind Before Monday" />
+  <meta property="og:description" content="The most famous Monday in financial history has a lesson that has nothing to do with the stock market — and everything to do with your number." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://beforemonday.app/story.html" />
+  <meta property="og:image" content="https://beforemonday.app/assets/og.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="tr_TR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Black Monday — the story behind Before Monday" />
+  <meta name="twitter:description" content="On 19 October 1987 the markets fell 22.6% in a day. The lesson was never about the market. It was about your number." />
+  <meta name="twitter:image" content="https://beforemonday.app/assets/og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/beforemonday-mark.svg" />
+
+  <!-- Hikâye sayfasına özel, styles.css'teki tasarım değişkenlerini kullanan
+       yerleşim: makale genişliği, tarih satırı, dev istatistik, alıntı. -->
+  <style>
+    .story {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(48px, 8vh, 96px) 20px 0;
+    }
+    .story-eyebrow { text-align: center; }
+    .story-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 9vw, 88px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .story-dateline {
+      display: block;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .story-lead {
+      font-size: clamp(19px, 2.4vw, 23px);
+      line-height: 1.55;
+      color: var(--text);
+      text-align: center;
+      margin: 0 auto 8px;
+      max-width: 640px;
+    }
+
+    /* Dev istatistik — telefon demosundaki Güvenlik Günleri sayacının ruhunda */
+    .bigstat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: clamp(48px, 8vw, 80px) 0;
+    }
+    .bigstat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(72px, 17vw, 150px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .bigstat-cap {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 360px;
+      margin-top: 18px;
+    }
+
+    .story-body p {
+      font-size: clamp(17px, 2.1vw, 19px);
+      line-height: 1.72;
+      color: var(--text);
+      margin-bottom: 26px;
+    }
+    .story-body strong { font-weight: 700; }
+    .story-body em { font-style: italic; color: var(--accent-text); }
+
+    .story-h {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: clamp(44px, 7vw, 72px) 0 24px;
+    }
+
+    .pullquote {
+      margin: clamp(40px, 6vw, 64px) 0;
+      padding: 4px 0 4px 26px;
+      border-left: 3px solid var(--purple);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(21px, 3.2vw, 28px);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .story-cta { margin-top: clamp(72px, 10vw, 120px); }
+
+    .story-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin: clamp(56px, 8vw, 96px) auto 0;
+      justify-content: center;
+      width: 100%;
+      transition: color 0.2s;
+    }
+    .story-back:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- Ana sayfayla aynı şafak sahnesi: yeni haftadan önceki gün doğumu. -->
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="stars" id="stars"></div>
+    <div class="grid-overlay"></div>
+    <svg class="scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="sunGlow">
+          <stop offset="0%" stop-color="#FFD98A" stop-opacity="0.9" />
+          <stop offset="30%" stop-color="#FFCC66" stop-opacity="0.4" />
+          <stop offset="70%" stop-color="#C4B5FD" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6366F1" stop-opacity="0.30" />
+          <stop offset="100%" stop-color="#6366F1" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.05" />
+        </linearGradient>
+        <linearGradient id="hillC" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.08" />
+        </linearGradient>
+      </defs>
+      <g class="sun-g">
+        <circle class="sun-halo" cx="720" cy="308" r="190" fill="url(#sunGlow)" />
+        <circle class="sun-core" cx="720" cy="308" r="44" />
+      </g>
+      <path class="hill" fill="url(#hillA)" d="M0,330 C240,290 430,352 660,322 C900,290 1140,334 1440,302 L1440,520 L0,520 Z" />
+      <path class="hill" fill="url(#hillB)" d="M0,402 C260,352 560,414 820,384 C1080,354 1260,398 1440,372 L1440,520 L0,520 Z" />
+      <path class="hill" fill="url(#hillC)" d="M0,462 C300,422 700,472 1000,447 C1200,430 1340,452 1440,442 L1440,520 L0,520 Z" />
+    </svg>
+  </div>
+
+  <!-- ====== NAV ====== -->
+  <header class="nav">
+    <a class="logo" href="index.html">
+      <img class="logo-mark" src="assets/beforemonday-mark.svg" alt="" width="36" height="36" />
+      <span class="logo-text">before<em>monday</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#how" data-i18n="nav_how">How it works</a>
+      <a href="index.html#features" data-i18n="nav_features">Features</a>
+      <a href="index.html#screens" data-i18n="nav_app">The app</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light / dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-5.4-5.4c0-1.81.89-3.42 2.26-4.4A9.2 9.2 0 0 0 12 3z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9l-2.1 2.1m-10 10-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn lang-btn" id="langToggle" aria-label="Change language">TR</button>
+      <a href="index.html#early-access" class="btn btn-sm btn-primary" data-i18n="nav_cta">Early access</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="story">
+      <p class="eyebrow story-eyebrow reveal" data-i18n="story_eyebrow">A TRUE STORY — AND MAYBE YOURS</p>
+      <h1 class="story-title reveal">Black <span class="grad-text">Monday</span></h1>
+      <span class="story-dateline reveal" data-i18n="story_dateline">19 OCTOBER 1987</span>
+      <p class="story-lead reveal" data-i18n="story_lead">On a single Monday, the world's markets lost almost a quarter of their value. Fortunes that were real on Friday were gone by lunchtime. It became the most famous Monday in financial history — and its lesson has nothing to do with the stock market.</p>
+
+      <div class="bigstat reveal">
+        <span class="bigstat-num grad-text" data-i18n="stat_num">−22.6%</span>
+        <span class="bigstat-cap" data-i18n="stat_cap">The Dow Jones, in one day — the largest single-day drop in its history.</span>
+      </div>
+
+      <div class="story-body">
+        <p class="reveal" data-i18n="story_p1">The Friday before, everything looked fine. Portfolios were green. People felt wealthy. Nobody had circled October 19th on their calendar. It was just another Monday — until the opening bell.</p>
+
+        <p class="reveal" data-i18n="story_p2">By the close, the Dow Jones had fallen <strong>22.6% — 508 points</strong> — the steepest one-day decline in its history. London, Hong Kong, Sydney: the same red everywhere. No war, no disaster, no single headline to blame. Just a system that had quietly grown more fragile than anyone had measured.</p>
+
+        <blockquote class="pullquote reveal" data-i18n="story_quote">The problem was never that people had no money on Friday. It's that no one knew how little standing they truly had.</blockquote>
+
+        <p class="reveal" data-i18n="story_p3">That's the uncomfortable part. The danger wasn't invisible because it was hidden. It was invisible because <em>nobody had a number for it</em>. Everyone knew what they owned. Almost no one knew how long it would actually last if the ground moved.</p>
+
+        <h2 class="story-h reveal" data-i18n="story_h2">Your Monday won't ring a bell</h2>
+
+        <p class="reveal" data-i18n="story_p4">Your Black Monday probably won't be a market crash. It'll be quieter. An email that begins with <em>“after careful consideration.”</em> A rent renewal that's 40% higher. A medical bill. A car that dies the same week as the boiler. A Monday like any other — until it isn't.</p>
+
+        <p class="reveal" data-i18n="story_p5">Most money apps would show you, afterwards, exactly where it all went. Tidy categories. Honest charts. A perfect map of a country you can no longer afford to live in. Looking backward has never stopped a single Monday from arriving.</p>
+
+        <h2 class="story-h reveal" data-i18n="story_h3">That's the whole reason <span class="grad-text">Before Monday</span> exists.</h2>
+
+        <p class="reveal" data-i18n="story_p6">Before Monday doesn't predict crashes, and it doesn't track your past. It answers one question before you need the answer: <strong>if your income stopped today, how many days would you last?</strong> We call that number your Safety Days.</p>
+
+        <p class="reveal" data-i18n="story_p7">Enter your numbers once and you see it — a single figure standing between you and your next Monday. Then simulate the decisions ahead of it. The new phone: <strong>−34 days</strong>. The bigger apartment: <strong>−58</strong>. Saving ₺6,000 a month: <strong>+85</strong>. You watch your resilience move <em>before</em> you commit, not after.</p>
+
+        <p class="reveal" data-i18n="story_p8">1987 taught the world that a single Monday can rewrite everything in a few hours. It never taught most people to check their number first. You don't have to make the same mistake.</p>
+      </div>
+    </article>
+
+    <!-- ====== CTA ====== -->
+    <section class="section final-cta story-cta">
+      <div class="final-card reveal">
+        <h2 class="section-title" data-i18n="cta_h">Know your number. Before Monday.</h2>
+        <p class="final-sub" data-i18n="cta_sub">Find out how many days you'd last — before the Monday that tests it arrives.</p>
+        <a href="index.html#early-access" class="btn btn-primary" data-i18n="join_btn">Join early access</a>
+        <p class="form-note" data-i18n="cta_note" style="margin-top:18px;">Be first in line. No spam — just the launch. 🚀</p>
+      </div>
+      <a class="story-back" href="index.html" data-i18n="back_home">← Back to Before Monday</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="assets/beforemonday-mark.svg" alt="" width="36" height="36" />
+        <span class="logo-text">before<em>monday</em></span>
+      </a>
+      <p data-i18n="footer_tag">© 2026 Before Monday. Not financial advice — financial clarity.</p>
+    </div>
+  </footer>
+
+  <!-- Hikâye sayfası kendi başına çalışır: ana script.js telefon demosu içindir.
+       Burada yalnızca dil, tema, yıldızlar ve scroll animasyonu gerekir. -->
+  <script>
+  (function () {
+    'use strict';
+
+    var I18N = {
+      en: {
+        title_tag: 'Black Monday — the story behind Before Monday',
+        meta_desc: "On 19 October 1987 the markets fell 22.6% in a single day. The real lesson wasn't about the stock market — it was about knowing your number before your Monday comes. This is the story behind Before Monday.",
+        nav_how: 'How it works',
+        nav_features: 'Features',
+        nav_app: 'The app',
+        nav_cta: 'Early access',
+        story_eyebrow: 'A TRUE STORY — AND MAYBE YOURS',
+        story_dateline: '19 OCTOBER 1987',
+        story_lead: "On a single Monday, the world's markets lost almost a quarter of their value. Fortunes that were real on Friday were gone by lunchtime. It became the most famous Monday in financial history — and its lesson has nothing to do with the stock market.",
+        stat_num: '−22.6%',
+        stat_cap: 'The Dow Jones, in one day — the largest single-day drop in its history.',
+        story_p1: 'The Friday before, everything looked fine. Portfolios were green. People felt wealthy. Nobody had circled October 19th on their calendar. It was just another Monday — until the opening bell.',
+        story_p2: 'By the close, the Dow Jones had fallen <strong>22.6% — 508 points</strong> — the steepest one-day decline in its history. London, Hong Kong, Sydney: the same red everywhere. No war, no disaster, no single headline to blame. Just a system that had quietly grown more fragile than anyone had measured.',
+        story_quote: "The problem was never that people had no money on Friday. It's that no one knew how little standing they truly had.",
+        story_p3: "That's the uncomfortable part. The danger wasn't invisible because it was hidden. It was invisible because <em>nobody had a number for it</em>. Everyone knew what they owned. Almost no one knew how long it would actually last if the ground moved.",
+        story_h2: "Your Monday won't ring a bell",
+        story_p4: 'Your Black Monday probably won’t be a market crash. It’ll be quieter. An email that begins with <em>“after careful consideration.”</em> A rent renewal that’s 40% higher. A medical bill. A car that dies the same week as the boiler. A Monday like any other — until it isn’t.',
+        story_p5: 'Most money apps would show you, afterwards, exactly where it all went. Tidy categories. Honest charts. A perfect map of a country you can no longer afford to live in. Looking backward has never stopped a single Monday from arriving.',
+        story_h3: "That's the whole reason <span class=\"grad-text\">Before Monday</span> exists.",
+        story_p6: "Before Monday doesn't predict crashes, and it doesn't track your past. It answers one question before you need the answer: <strong>if your income stopped today, how many days would you last?</strong> We call that number your Safety Days.",
+        story_p7: 'Enter your numbers once and you see it — a single figure standing between you and your next Monday. Then simulate the decisions ahead of it. The new phone: <strong>−34 days</strong>. The bigger apartment: <strong>−58</strong>. Saving ₺6,000 a month: <strong>+85</strong>. You watch your resilience move <em>before</em> you commit, not after.',
+        story_p8: '1987 taught the world that a single Monday can rewrite everything in a few hours. It never taught most people to check their number first. You don’t have to make the same mistake.',
+        cta_h: 'Know your number. Before Monday.',
+        cta_sub: "Find out how many days you'd last — before the Monday that tests it arrives.",
+        join_btn: 'Join early access',
+        cta_note: 'Be first in line. No spam — just the launch. 🚀',
+        back_home: '← Back to Before Monday',
+        footer_tag: '© 2026 Before Monday. Not financial advice — financial clarity.'
+      },
+      tr: {
+        title_tag: "Kara Pazartesi — Before Monday'in hikâyesi",
+        meta_desc: "19 Ekim 1987'de piyasalar bir günde %22,6 düştü. Asıl ders borsa değildi — pazartesin gelmeden kendi sayını bilmekti. Before Monday'in ardındaki hikâye.",
+        nav_how: 'Nasıl çalışır',
+        nav_features: 'Özellikler',
+        nav_app: 'Uygulama',
+        nav_cta: 'Erken erişim',
+        story_eyebrow: 'GERÇEK BİR HİKÂYE — BELKİ DE SENİNKİ',
+        story_dateline: '19 EKİM 1987',
+        story_lead: 'Tek bir pazartesi günü, dünya borsaları değerinin neredeyse dörtte birini kaybetti. Cuma günü gerçek olan servetler, öğlene kalmadan yok oldu. Bu, finans tarihinin en ünlü pazartesisi oldu — ve dersinin borsayla hiçbir ilgisi yok.',
+        stat_num: '−%22,6',
+        stat_cap: 'Dow Jones, tek günde — tarihindeki en büyük günlük düşüş.',
+        story_p1: 'Bir önceki cuma her şey yolunda görünüyordu. Portföyler yeşildi. İnsanlar kendini varlıklı hissediyordu. Kimse takviminde 19 Ekim’i işaretlememişti. Sıradan bir pazartesiydi — açılış ziline kadar.',
+        story_p2: 'Kapanışta Dow Jones <strong>%22,6 — 508 puan</strong> düşmüştü; tarihindeki en sert günlük kayıp. Londra, Hong Kong, Sidney: her yerde aynı kırmızı. Ne bir savaş vardı, ne bir felaket, ne de suçlanacak tek bir manşet. Yalnızca, herkesin ölçtüğünden çok daha kırılgan hâle gelmiş sessiz bir sistem.',
+        story_quote: 'Sorun, insanların cuma günü parasının olmaması değildi. Ayaklarının ne kadar sağlam bastığını hiç kimsenin bilmemesiydi.',
+        story_p3: 'Rahatsız edici kısmı da bu. Tehlike, saklandığı için görünmez değildi. <em>Kimsenin ona dair bir sayısı olmadığı için</em> görünmezdi. Herkes neye sahip olduğunu biliyordu. Ama zemin kayarsa bunun gerçekte ne kadar dayanacağını neredeyse hiç kimse bilmiyordu.',
+        story_h2: 'Senin pazartesin zili çalmayacak',
+        story_p4: 'Senin Kara Pazartesi’n muhtemelen bir borsa çöküşü olmayacak. Daha sessiz olacak. <em>“Yaptığımız değerlendirmeler sonucunda”</em> diye başlayan bir e-posta. %40 zamlı bir kira yenilemesi. Bir hastane faturası. Kombiyle aynı hafta pes eden bir araba. Sıradan bir pazartesi — o an gelene kadar.',
+        story_p5: 'Çoğu para uygulaması, olan bittikten sonra paranın tam olarak nereye gittiğini gösterir sana. Derli toplu kategoriler. Dürüst grafikler. Artık içinde yaşayamayacağın bir ülkenin kusursuz haritası. Geriye bakmak, gelmekte olan hiçbir pazartesiyi durdurmadı.',
+        story_h3: 'Before Monday tam da bunun için var.',
+        story_p6: 'Before Monday çöküş tahmini yapmaz, geçmişini de takip etmez. Sen cevaba ihtiyaç duymadan önce tek bir soruyu yanıtlar: <strong>gelirin bugün kesilse, kaç gün dayanırsın?</strong> Biz bu sayıya Güvenlik Günlerin diyoruz.',
+        story_p7: 'Rakamlarını bir kez girersin ve onu görürsün — seninle bir sonraki pazartesin arasında duran tek bir sayı. Sonra önündeki kararları bu sayının üzerinde denersin. Yeni telefon: <strong>−34 gün</strong>. Daha büyük ev: <strong>−58</strong>. Ayda 6.000₺ biriktirmek: <strong>+85</strong>. Dayanıklılığının nasıl değiştiğini, karar verdikten <em>sonra</em> değil, vermeden önce görürsün.',
+        story_p8: '1987, dünyaya bir pazartesinin birkaç saatte her şeyi yeniden yazabileceğini öğretti. Ama çoğu insana önce kendi sayısına bakmayı hiç öğretmedi. Aynı hatayı yapmak zorunda değilsin.',
+        cta_h: 'Sayını bil. Pazartesiden önce.',
+        cta_sub: 'Onu sınayacak pazartesi gelmeden önce, kaç gün dayanacağını öğren.',
+        join_btn: 'Erken erişime katıl',
+        cta_note: 'İlk çıkanlardan ol. Spam yok, sadece lansman haberi. 🚀',
+        back_home: '← Before Monday’e dön',
+        footer_tag: '© 2026 Before Monday. Finansal tavsiye değil — finansal netlik.'
+      }
+    };
+
+    var lang = 'en';
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || '';
+    }
+
+    function applyLang(next) {
+      lang = I18N[next] ? next : 'en';
+      document.documentElement.lang = lang;
+      document.title = t('title_tag');
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute('content', t('meta_desc'));
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var val = t(el.getAttribute('data-i18n'));
+        if (val) el.innerHTML = val;
+      });
+
+      var langBtn = document.getElementById('langToggle');
+      if (langBtn) langBtn.textContent = lang === 'en' ? 'TR' : 'EN';
+
+      try { localStorage.setItem('bm_lang', lang); } catch (e) {}
+    }
+
+    function applyTheme(next) {
+      var theme = next === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.getElementById('metaTheme');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F6F8' : '#0E0D11');
+      try { localStorage.setItem('bm_theme', theme); } catch (e) {}
+    }
+
+    // ---------- Yıldızlar (ana sayfayla aynı) ----------
+    (function makeStars() {
+      var wrap = document.getElementById('stars');
+      if (!wrap) return;
+      var count = 46;
+      var html = '';
+      for (var i = 0; i < count; i++) {
+        var size = (Math.random() * 2 + 1).toFixed(1);
+        html += '<span class="star" style="' +
+          'left:' + (Math.random() * 100).toFixed(2) + '%;' +
+          'top:' + (Math.random() * 55).toFixed(2) + '%;' +
+          'width:' + size + 'px;height:' + size + 'px;' +
+          '--tw:' + (Math.random() * 4 + 2.5).toFixed(1) + 's;' +
+          '--td:' + (Math.random() * 5).toFixed(1) + 's;' +
+          '--to:' + (Math.random() * 0.5 + 0.25).toFixed(2) + ';' +
+          '"></span>';
+      }
+      wrap.innerHTML = html;
+    })();
+
+    // ---------- Scroll reveal ----------
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+    }
+
+    // ---------- Başlangıç durumu (ana sayfayla aynı tercihleri paylaşır) ----------
+    var urlLang = new URLSearchParams(location.search).get('lang');
+    var savedLang = null;
+    try { savedLang = localStorage.getItem('bm_lang'); } catch (e) {}
+    var browserLang = (navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : null;
+    applyLang(urlLang || savedLang || browserLang || 'en');
+
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('bm_theme'); } catch (e) {}
+    applyTheme(savedTheme || 'dark');
+
+    // ---------- Düğmeler ----------
+    document.getElementById('langToggle').addEventListener('click', function () {
+      applyLang(lang === 'en' ? 'tr' : 'en');
+    });
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+  })();
+  </script>
+</body>
+</html>
