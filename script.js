@@ -12,9 +12,12 @@
   var BASE_DAYS = 100;
   var SCALE_MAX = 365; // ölçek çubuğu uygulamadaki gibi 365 güne kadar
 
-  // E-posta toplama servisi: Formspree'den ücretsiz form oluşturup
-  // ID'nizi buraya yazın (örn. 'https://formspree.io/f/abcdwxyz').
-  // Boş bırakılırsa form yerel "demo" modunda çalışır.
+  // E-posta toplama: Netlify Forms üzerinden toplanır.
+  // Formlar index.html'de data-netlify="true" ile işaretlidir ve
+  // gönderimler Netlify panelindeki "waitlist" formunda birikir.
+  // NETLIFY_FORMS=false yapılıp FORM_ENDPOINT'e bir URL (ör. Formspree)
+  // yazılırsa bunun yerine o servise gönderilir.
+  var NETLIFY_FORMS = true;
   var FORM_ENDPOINT = '';
 
   var REDUCED_MOTION = window.matchMedia &&
@@ -509,7 +512,21 @@
         note.className = 'form-note';
       }
 
-      if (FORM_ENDPOINT) {
+      if (NETLIFY_FORMS) {
+        // Netlify Forms: form verisini URL-encoded olarak site köküne POST et.
+        var formName = form.getAttribute('name') || 'waitlist';
+        var params = new URLSearchParams();
+        params.append('form-name', formName);
+        params.append('email', email);
+        params.append('lang', lang);
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        })
+          .then(function (res) { return res.ok ? success() : failure(); })
+          .catch(failure);
+      } else if (FORM_ENDPOINT) {
         fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

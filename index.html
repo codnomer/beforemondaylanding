@@ -263,7 +263,10 @@
 
       <!-- E-posta + mağaza rozetleri -->
       <div class="cta-block anim" style="--d:1.25s" id="early-access">
-        <form class="email-form" id="emailForm" novalidate>
+        <form class="email-form" id="emailForm" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="waitlist" />
+          <input type="hidden" name="lang" value="" />
+          <p class="hidden-field" hidden><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
           <input type="email" name="email" id="emailInput" placeholder="your email" data-i18n-ph="email_ph" autocomplete="email" required />
           <button type="submit" class="btn btn-primary" data-i18n="join_btn">Join early access</button>
         </form>
@@ -416,7 +419,10 @@
       <div class="final-card reveal">
         <h2 class="section-title" data-i18n="final_h">What's your number?</h2>
         <p class="final-sub" data-i18n="final_sub">Most people never find out. Be one of the first who do.</p>
-        <form class="email-form" id="emailForm2" novalidate>
+        <form class="email-form" id="emailForm2" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="waitlist" />
+          <input type="hidden" name="lang" value="" />
+          <p class="hidden-field" hidden><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
           <input type="email" name="email" id="emailInput2" placeholder="your email" data-i18n-ph="email_ph" autocomplete="email" required />
           <button type="submit" class="btn btn-primary" data-i18n="join_btn">Join early access</button>
         </form>
