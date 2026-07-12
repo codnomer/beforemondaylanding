@@ -255,16 +255,16 @@ html[data-theme="light"] .sun-core { fill: #FFB84D; }
 }
 
 .logo-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 36px; height: 36px;
-  border-radius: 10px;
-  background: var(--grad);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.45);
+  border-radius: 11px;
+  box-shadow: 0 5px 18px rgba(84, 70, 196, 0.34);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.logo:hover .logo-mark {
+  transform: translateY(-1px) rotate(-2deg);
+  box-shadow: 0 8px 24px rgba(84, 70, 196, 0.42);
 }
 
 .logo-text {
