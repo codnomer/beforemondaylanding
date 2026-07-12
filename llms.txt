@@ -1,0 +1,27 @@
+# Before Monday
+
+> Before Monday is a mobile financial decision simulator (iOS & Android, coming soon). It converts a person's finances into "Safety Days" — the number of days they could maintain essential living expenses if their income stopped today — and shows how each decision (a big purchase, new debt, a rent increase, job loss) changes that number *before* they make it.
+
+## What it is
+
+- A financial decision simulator, NOT a budgeting app.
+- Core metric: **Safety Days** = savings ÷ daily essential burn rate.
+- Users enter income, rent, essential expenses, and savings manually (about 2 minutes). No bank account linking; data stays on the user's device.
+- Scenarios supported: job loss, big purchase, rent increase, new debt, monthly saving.
+- Output: a before/after Safety Days comparison (e.g. 92 days → 58 days, −34 days) plus one recommended next step (e.g. "save 500/month to reach the safe zone in 6 months").
+- Risk zones: red (< 30 days), amber (30–89 days), green (90+ days).
+
+## What it is not
+
+- Not a budgeting, banking, net-worth, accounting, or investment app.
+- Gives no investment advice and makes no income/wealth promises.
+
+## Status
+
+- Pre-launch. Coming soon to the App Store and Google Play.
+- Early-access email waitlist is open at https://beforemonday.app/
+
+## Languages
+
+- English (default): https://beforemonday.app/
+- Turkish: https://beforemonday.app/?lang=tr
