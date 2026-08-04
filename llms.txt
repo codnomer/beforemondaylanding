@@ -19,9 +19,9 @@
 ## Status
 
 - Pre-launch. Coming soon to the App Store and Google Play.
-- Early-access email waitlist is open at https://beforemonday.app/
+- Early-access email waitlist is open at https://beforemonday.netlify.app/
 
 ## Languages
 
-- English (default): https://beforemonday.app/
-- Turkish: https://beforemonday.app/?lang=tr
+- English (default): https://beforemonday.netlify.app/
+- Turkish: https://beforemonday.netlify.app/?lang=tr

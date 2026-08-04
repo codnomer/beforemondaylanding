@@ -14,4 +14,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://beforemonday.app/sitemap.xml
+Sitemap: https://beforemonday.netlify.app/sitemap.xml
