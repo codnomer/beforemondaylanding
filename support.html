@@ -7,46 +7,57 @@
   <meta name="description" content="Help and answers for Before Monday: what a Safety Day is, where your data lives, and how to reach us." />
   <link rel="canonical" href="https://beforemonday.netlify.app/support.html" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0E0D11" />
+  <meta name="theme-color" content="#140C09" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/beforemonday-mark.svg" />
 
   <style>
+    /* Palet uygulamanın temasıyla aynı: lib/src/theme/app_theme.dart */
     :root {
-      --indigo: #6366F1;
-      --purple: #8B5CF6;
-      --lavender: #C4B5FD;
-      --bg: #0E0D11;
-      --surface: #18171C;
-      --text: #FFFFFF;
-      --muted: #AAA4B2;
-      --line: #35323B;
-      --font-display: 'Sora', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
+      --vermilion: #FF4D2E;
+      --vermilion-soft: #FF8163;
+      --amber: #FF8A3D;
+      --bg: #140C09;
+      --bg-deep: #1F120C;
+      --surface: #221610;
+      --text: #FDF6F0;
+      --muted: #B8A79D;
+      --line: #3D2A21;
+      --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+      --glass-line: rgba(255, 255, 255, 0.14);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
     }
     * { box-sizing: border-box; }
+    /* Sıcak taban + üç yumuşak parıltı (vermilion / kehribar / #FF7A26),
+       kartların arkasında bulanıklaştıracak bir şey olsun diye. */
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(58% 42% at 12% 6%, rgba(255, 77, 46, 0.26), transparent 70%),
+        radial-gradient(48% 38% at 94% 44%, rgba(255, 138, 61, 0.26), transparent 70%),
+        radial-gradient(54% 44% at 6% 94%, rgba(255, 122, 38, 0.26), transparent 70%),
+        linear-gradient(180deg, var(--bg-deep), var(--bg));
+      background-attachment: fixed;
       color: var(--text);
       font-family: var(--font-body);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 96px; }
-    a { color: var(--lavender); }
+    a { color: var(--vermilion-soft); }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--font-display); font-weight: 800; font-size: 18px;
+      letter-spacing: -0.6px; line-height: 1;
       text-decoration: none; color: var(--text); margin-bottom: 40px;
     }
-    .brand span { color: var(--lavender); }
-    .mark {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--indigo), var(--purple));
-    }
+    .brand span { color: var(--vermilion-soft); }
+    .mark { display: block; width: 30px; height: 30px; }
     h1 {
       font-family: var(--font-display); font-size: clamp(30px, 6vw, 40px);
       line-height: 1.15; margin: 0 0 10px;
@@ -59,13 +70,19 @@
       font-family: var(--font-display); font-size: 16px;
       margin: 24px 0 6px;
     }
+    /* Liquid glass: düz dolgu değil, arkasındaki rengi geçirir */
     .contact {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 20px 22px; margin: 24px 0 8px;
+      background: var(--glass); border: 1px solid var(--glass-line);
+      border-radius: 18px; padding: 20px 22px; margin: 24px 0 8px;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       font-size: 17px;
     }
     p { margin: 8px 0; }
     .muted { color: var(--muted); }
+    .num {
+      font-family: var(--font-mono); font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums; letter-spacing: -0.3px;
+    }
     hr { border: 0; border-top: 1px solid var(--line); margin: 72px 0 56px; }
     .switch { margin-bottom: 36px; font-size: 14px; }
     footer {
@@ -76,10 +93,11 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="brand" href="/"><span class="mark"></span>before<span>monday</span></a>
+  <a class="brand" href="/"><img class="mark" src="assets/beforemonday-mark.svg" alt="" width="30" height="30" />before<span>monday</span></a>
 
-  <p class="switch"><a href="#tr">Türkçe için tıklayın ↓</a></p>
+  <p class="switch" lang="tr"><a href="#tr">Türkçe için tıklayın ↓</a></p>
 
+  <section lang="en">
   <h1 id="en">Support</h1>
   <p class="muted">Questions, bug reports, and feedback about Before Monday.</p>
 
@@ -132,11 +150,13 @@
   <p>No. Before Monday is an educational planning tool. It calculates from the
   figures and assumptions you give it, and it is not personalised financial,
   investment, tax, or legal advice.</p>
+  </section>
 
   <hr />
 
-  <p class="switch"><a href="#en">For English ↑</a></p>
+  <p class="switch" lang="en"><a href="#en">For English ↑</a></p>
 
+  <section lang="tr">
   <h1 id="tr">Destek</h1>
   <p class="muted">Before Monday hakkında sorular, hata bildirimleri ve geri bildirim.</p>
 
@@ -190,6 +210,7 @@
   <p>Hayır. Before Monday eğitim amaçlı bir planlama aracıdır. Verdiğiniz rakam ve
   varsayımlardan hesap yapar; kişiye özel finansal, yatırım, vergi veya hukuki
   tavsiye değildir.</p>
+  </section>
 
   <footer>
     <p>Before Monday · <a href="/">beforemonday.netlify.app</a> · <a href="privacy.html">Privacy</a></p>

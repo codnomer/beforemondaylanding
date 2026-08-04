@@ -3,8 +3,8 @@
   <desc id="desc">Before Monday wordmark with a sunrise monogram.</desc>
   <defs>
     <linearGradient id="bm-logo-gradient" x1="10" y1="7" x2="54" y2="57" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7774F6"/>
-      <stop offset="1" stop-color="#7952D9"/>
+      <stop stop-color="#FF4D2E"/>
+      <stop offset="1" stop-color="#D62E10"/>
     </linearGradient>
     <linearGradient id="bm-logo-sun" x1="24" y1="25" x2="42" y2="43" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFE0A3"/>
@@ -15,5 +15,6 @@
   <path d="M20 15v26.5C20 48.4 25.6 54 32.5 54S45 48.4 45 41.5 39.4 29 32.5 29H27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M28 42a6 6 0 0 1 12 0H28Z" fill="url(#bm-logo-sun)"/>
   <path d="M27 42h14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-  <text x="78" y="40" fill="#F8F7FC" font-family="Sora, Avenir Next, sans-serif" font-size="27" font-weight="650" letter-spacing="-1.1">before<tspan fill="#C4B5FD">monday</tspan></text>
+  <!-- Yazı boyu = karo boyu × 0.52, aradaki boşluk = karo boyu × 0.32 -->
+  <text x="81" y="42" fill="#FDF6F0" font-family="Space Grotesk, Avenir Next, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.6">before<tspan fill="#FF8163">monday</tspan></text>
 </svg>

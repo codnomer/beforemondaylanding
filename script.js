@@ -86,6 +86,8 @@
       final_h: 'What’s your number?',
       final_sub: 'Most people never find out. Be one of the first who do.',
       final_note: 'Coming soon to the App Store and Google Play.',
+      footer_privacy: 'Privacy',
+      footer_support: 'Support',
       footer_tag: '© 2026 Before Monday. Not financial advice — financial clarity.',
       // Telefon demosu (metinler uygulamanın app_strings.dart dosyasıyla aynı)
       app_setup: 'Your numbers',
@@ -177,6 +179,8 @@
       final_h: 'Senin sayın kaç?',
       final_sub: 'Çoğu insan bunu hiç öğrenemiyor. Sen ilk öğrenenlerden ol.',
       final_note: 'Yakında App Store ve Google Play’de.',
+      footer_privacy: 'Gizlilik',
+      footer_support: 'Destek',
       footer_tag: '© 2026 Before Monday. Finansal tavsiye değil — finansal netlik.',
       // Telefon demosu (uygulamanın app_strings.dart metinleriyle aynı)
       app_setup: 'Rakamların',
@@ -222,12 +226,15 @@
   }
 
   // ---------- Bölgeler (uygulamadaki SafetyDaysCalculator ile aynı) ----------
+  // Kritik → antikırılgan: kırmızı → turuncu → yeşil. İlk üçü iki temada da
+  // aynı; yeşil uçtaki ikisi koyu temada açılıyor ki okunabilir kalsın.
   function zoneOf(days) {
-    if (days < 30) return { key: 'critical', color: '#FF6464' };
-    if (days < 90) return { key: 'vulnerable', color: '#FF806F' };
-    if (days < 180) return { key: 'stable', color: '#FFCC66' };
-    if (days < 365) return { key: 'resilient', color: '#72E283' };
-    return { key: 'antifragile', color: '#C4B5FD' };
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    if (days < 30) return { key: 'critical', color: '#FF4D2E' };
+    if (days < 90) return { key: 'vulnerable', color: '#FF8163' };
+    if (days < 180) return { key: 'stable', color: '#FF8A3D' };
+    if (days < 365) return { key: 'resilient', color: light ? '#2E7D5B' : '#4FB489' };
+    return { key: 'antifragile', color: light ? '#1F6B54' : '#2E7D5B' };
   }
 
   function hexToRgba(hex, alpha) {
@@ -265,7 +272,7 @@
     zoneLabelEl.style.color = c;
     zoneLabelEl.textContent = t('zone_' + zone.key);
     markerEl.style.setProperty('background', c);
-    fillEl.style.background = 'linear-gradient(90deg, #6366F1, ' + c + ')';
+    fillEl.style.background = 'linear-gradient(90deg, #FF4D2E, ' + c + ')';
     glowEl.style.background = 'radial-gradient(circle, ' + hexToRgba(c, 0.22) + ', transparent 66%)';
   }
 
@@ -438,7 +445,7 @@
     var theme = next === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     var meta = document.getElementById('metaTheme');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F6F8' : '#0E0D11');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#FDF6F0' : '#140C09');
     try { localStorage.setItem('bm_theme', theme); } catch (e) {}
   }
 
@@ -572,5 +579,7 @@
   document.getElementById('themeToggle').addEventListener('click', function () {
     var current = document.documentElement.getAttribute('data-theme');
     applyTheme(current === 'light' ? 'dark' : 'light');
+    // Yeşil uçtaki iki bölgenin rengi temaya bağlı, tazelenmeli
+    if (introDone) applyZone(currentDays);
   });
 })();

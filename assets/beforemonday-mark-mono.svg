@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">Before Monday monochrome logo mark</title>
   <desc id="desc">A single-color rising sun inside an open lowercase b.</desc>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="#17151D"/>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#1A0E0A"/>
   <path d="M20 15v26.5C20 48.4 25.6 54 32.5 54S45 48.4 45 41.5 39.4 29 32.5 29H27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M28 42a6 6 0 0 1 12 0H28Z" fill="#fff"/>
-  <path d="M27 42h14" fill="none" stroke="#17151D" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M27 42h14" fill="none" stroke="#1A0E0A" stroke-width="2.5" stroke-linecap="round"/>
 </svg>
