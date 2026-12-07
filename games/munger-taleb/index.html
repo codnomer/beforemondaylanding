@@ -67,6 +67,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 .strip .d{font-size:13px;font-family:'Space Mono',monospace}
 .up{color:var(--good)}.dn{color:var(--z1)}
 @media(max-width:520px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));position:static}}
+.stage3d{position:relative;height:clamp(250px,46vw,400px);border-radius:24px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line);background:radial-gradient(120% 95% at 50% 100%,#4a1e0e 0%,#1f120c 48%,#140c09 100%)}
+html[data-theme=light] .stage3d{background:radial-gradient(120% 95% at 50% 100%,#ffd3b4 0%,#fff1e8 50%,#fdf6f0 100%)}
+.stage3d[hidden]{display:none}
+.stage3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;font:600 13px 'Hanken Grotesk',sans-serif;color:var(--text);background:rgba(20,12,9,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:3px 10px;text-align:center;white-space:nowrap;will-change:transform}
+html[data-theme=light] .lbl{background:rgba(255,255,255,.75)}
+.lbl b{display:block;font:700 13px 'Space Mono',monospace}
+.l-debt b{color:var(--z1)}.l-save b{color:var(--good)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px)}
 .kick{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:6px}
 .big{font-size:clamp(32px,6vw,48px);font-weight:700;margin-bottom:12px;text-wrap:balance}
@@ -84,6 +92,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
     <div><span>Güvenlik Günü</span><b class="num" id="sDays"></b><i class="d" id="dDays"></i></div>
     <div><span>Ödenen faiz</span><b class="num" id="sInt"></b><i class="d" id="sWhen"></i></div>
   </div>
+  <div class="stage3d" id="stage3d" role="img" aria-label="Kaan&#39;ın dünyası: kira evi, kart borcu kulesi, birikim sütunları ve Güvenlik Günü ile yükselen güneş"></div>
   <div id="app" aria-live="polite"></div>
   <p class="legal">Hayali bir senaryodur, yatırım tavsiyesi değildir. Hiçbir ürün, fon ya da hisse önerilmez. Rakamlar 2026 varsayımlarıdır; maaş, kira ve fiyatlar iki yıl sabit tutulur.</p>
 </main>
@@ -96,9 +105,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 .rules{padding-left:1.2em;margin-top:10px}
 .rules li{margin:6px 0}
 @media(max-width:520px){.intro-fig{grid-template-columns:minmax(0,1fr)}}
-.cards{display:grid;gap:12px;margin-top:16px}
-.cardb{display:block;text-align:left;width:100%;min-height:0;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-weight:400;transition:transform .15s,border-color .15s}
-.cardb:hover{border-color:var(--amber);transform:translateY(-2px)}
+.cards{display:grid;gap:12px;margin-top:16px;perspective:1100px}
+.cardb{display:block;text-align:left;width:100%;min-height:0;padding:18px 20px;border-radius:18px;background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 84%,#FF4D2E));border:1px solid var(--line);font-weight:400;transform-style:preserve-3d;transition:transform .18s ease-out,border-color .15s,opacity .35s;box-shadow:0 22px 40px -24px rgba(0,0,0,.7);animation:deal .6s cubic-bezier(.2,.8,.2,1) backwards}
+.cardb:nth-child(2){animation-delay:.09s}.cardb:nth-child(3){animation-delay:.18s}
+.cardb:hover{border-color:var(--amber)}
+.cardb h3,.cardb p{transform:translateZ(24px)}
+.cardb.picked{transform:translateZ(70px) scale(1.03)!important;border-color:var(--amber);box-shadow:0 30px 60px -20px rgba(255,77,46,.55)}
+.cardb.gone{opacity:0;transform:translateY(40px) rotateX(-40deg)!important}
+@keyframes deal{from{opacity:0;transform:translateY(60px) rotateX(40deg) rotateY(-10deg)}}
 .cardb h3{font-size:20px;margin-bottom:6px}
 .cardb p{color:var(--muted);font-size:16px}
 .reveal{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px}
@@ -143,9 +157,11 @@ html[data-theme=light] .tag.Munger{color:#1C4FD8;border-color:#1C4FD8}
 </style>
 
 <script src="engine.js"></script>
+<script src="three-0.149.0.min.js"></script>
+<script src="scene.js"></script>
 <script>
 {
-const K=window.Kaan,$=id=>document.getElementById(id),app=$('app');
+const K=window.Kaan,$=id=>document.getElementById(id),app=$('app'),S3=window.Scene3D;
 const T=n=>K.tl(n),N=n=>K.num(n);
 
 const CARDS={
@@ -192,6 +208,7 @@ function strip(prev){
 
 function intro(){
   S=K.newState();S.flags={};q=0;picks=[];events=[];
+  S3.reset();S3.setState(S);
   $('strip').hidden=true;
   app.innerHTML=`<section class="panel">
     <p class="kick">Bir para oyunu · yaklaşık 3 dakika</p>
@@ -222,7 +239,8 @@ function choose(){
   if(SHOCK){const before=S.card,sv=K.savings(S);pay(S,SHOCK[0]);const oc=S.card-before;
     events.push({bad:oc>0,t:`${SHOCK[1]}: ${T(SHOCK[0])}. `+(oc<=0?'Birikimden ödendi, borç büyümedi.':oc<SHOCK[0]?`${T(SHOCK[0]-oc)} birikimden, ${T(oc)} karttan; kartta faiz işleyecek.`:'Kenarda para yoktu, tamamı karta yazıldı ve faiz işleyecek.')});
     S.hist[S.hist.length-1]={...S.hist.at(-1),card:S.card,cash:S.cash,reserve:S.reserve};}
-  strip(null);
+  strip(null);S3.setState(S);
+  if(events.some(e=>e.bad))S3.flash('bad');else if(events.length&&S.side.hit)S3.flash('good');
   const ids=offer();
   app.innerHTML=`<section class="panel">
     <p class="kick">${q<4?'1':'2'}. yıl · ${q%4+1}. çeyrek · ${q+1}/8</p>
@@ -230,7 +248,11 @@ function choose(){
     ${events.map(e=>`<p class="event ${e.bad?'':'good'}">${e.t}</p>`).join('')}
     <div class="cards">${ids.map(id=>`<button class="cardb" data-id="${id}"><h3>${CARDS[id].title}</h3><p>${CARDS[id].desc}</p></button>`).join('')}</div>
   </section>`;
-  app.querySelectorAll('.cardb').forEach(b=>b.onclick=()=>play(b.dataset.id));
+  app.querySelectorAll('.cardb').forEach(b=>{
+    b.onclick=()=>{if(app.dataset.busy)return;app.dataset.busy=1;app.querySelectorAll('.cardb').forEach(x=>x.classList.add(x===b?'picked':'gone'));setTimeout(()=>{delete app.dataset.busy;play(b.dataset.id)},420)};
+    b.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`rotateX(${(-y*10).toFixed(2)}deg) rotateY(${(x*12).toFixed(2)}deg) translateZ(10px)`};
+    b.onpointerleave=()=>{b.style.transform=''};
+  });
 }
 
 function play(id){
@@ -240,6 +262,8 @@ function play(id){
   const agg={income:0,rent:0,living:0,loan:0,inst:0,side:0,cardPay:0,extra:0,interest:0,saved:0,free:0,leak:0,borrow:0,hidden:0},hist=[];
   for(let i=0;i<3;i++){const r=K.step(S);for(const k in agg)if(k!=='free')agg[k]+=r[k]||0;agg.free+=Math.max(0,r.toCash-r.saved)}
   q++;last={prev,agg,id};
+  if(c.who==='Tuzak')S3.flash('bad');
+  S3.flow(agg,()=>S3.setState(S));
   result();
 }
 
@@ -291,6 +315,7 @@ function result(){
     <div class="row"><button class="primary" id="next">${q>=8?'İşten çıkarılma sınavına geç':'Sonraki çeyrek'}</button></div>
   </section>`;
   drawSpark();
+  scrollTo({top:0,behavior:'smooth'});
   $('next').onclick=q>=8?final:()=>{choose();scrollTo({top:0,behavior:'smooth'})};
 }
 
@@ -310,7 +335,7 @@ function final(){
   const traps=picks.filter(p=>CARDS[p.id].who==='Tuzak').length;
   const no=days>=90?'Evet':days>=30?'Zor':'Hayır';
   const title=S.card===0&&days>=90?'Antikırılgan Kaan':S.card===0?'Kanaması durdu, kalkanı eksik':sav>S.card?'Yedeği var ama borcu da var':S.card>=100000?'Kanama sürüyor':'Borç eriyor ama yavaş';
-  strip(last.prev);
+  strip(last.prev);S3.setState(S);S3.finale(ok);
   const mo=Array.from({length:Math.max(search,Math.min(12,Math.ceil(lasts)))},(_,i)=>`<i class="${i<Math.floor(lasts)?'ok':i<search?'no':''}">${i+1}</i>`).join('');
   const share=`Kaan'ın İki Yılı oyununda sonucum: ${title}. Kart borcu ${T(S.card)}, birikim ${T(sav)}, Güvenlik Günü ${N(days)}. İşten çıkarılınca: ${verdict.toLowerCase()}.`;
   app.innerHTML=`<section class="panel">
@@ -348,7 +373,7 @@ function final(){
   scrollTo({top:0,behavior:'smooth'});
 }
 
-$('theme').onclick=()=>{const h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('bm_theme',n)}catch(e){}drawSpark()};
+$('theme').onclick=()=>{const h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('bm_theme',n)}catch(e){}drawSpark();S3.theme()};
 const ro=new ResizeObserver(()=>drawSpark());ro.observe(app);
 intro();
 }
