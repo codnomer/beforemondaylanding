@@ -225,7 +225,7 @@
     debtTop.position.set(DEBT.x, .2 + Math.max(nS, 1) * .165, DEBT.z);
     var col = Math.min(2, Math.floor(Math.max(0, nC - 1) / PERCOL)), k = nC ? (nC - 1) - col * PERCOL + 1 : 1;
     saveTop.position.set(SAVE[col].x, .2 + k * .14, SAVE[col].z);
-    var sw = reduce ? 0 : Math.sin(tt * .25) * .9;
+    var sw = 0;
     camera.position.set(CAM.x + sw + (Math.random() - .5) * shake, CAM.y + (Math.random() - .5) * shake, CAM.z);
     shake *= Math.pow(.02, dt);
     camera.lookAt(LOOK);

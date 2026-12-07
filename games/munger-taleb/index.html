@@ -58,7 +58,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 </header>
 
 <style>
-.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 200px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:18px;position:sticky;top:8px;z-index:2}
 .strip[hidden]{display:none}
 .strip div{display:flex;flex-direction:column}
@@ -70,6 +70,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 .stage3d{position:relative;height:clamp(250px,46vw,400px);border-radius:24px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line);background:radial-gradient(120% 95% at 50% 100%,#4a1e0e 0%,#1f120c 48%,#140c09 100%)}
 html[data-theme=light] .stage3d{background:radial-gradient(120% 95% at 50% 100%,#ffd3b4 0%,#fff1e8 50%,#fdf6f0 100%)}
 .stage3d[hidden]{display:none}
+.stage3d.mini{position:fixed;right:16px;bottom:16px;width:min(46vw,250px);height:min(31vw,165px);min-height:118px;margin:0;z-index:30;cursor:zoom-in;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:pop .35s ease-out}
+.stage3d.zoom{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,960px);height:min(72vh,600px);margin:0;z-index:40;cursor:zoom-out;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:zoomin .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes zoomin{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}}
+.stage3d.mini .lbl{display:none}
+.shade{position:fixed;inset:0;background:rgba(10,6,4,.6);z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.st-btn{position:absolute;z-index:3;display:none;min-height:36px;padding:0 12px;font-size:13px;border-radius:10px;background:rgba(20,12,9,.65);color:#FDF6F0;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.stage3d.mini .st-hint{display:inline-flex;left:8px;bottom:8px}
+.stage3d.zoom .st-x{display:inline-flex;right:12px;top:12px;pointer-events:auto}
 .stage3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;pointer-events:none;font:600 13px 'Hanken Grotesk',sans-serif;color:var(--text);background:rgba(20,12,9,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:3px 10px;text-align:center;white-space:nowrap;will-change:transform}
 html[data-theme=light] .lbl{background:rgba(255,255,255,.75)}
@@ -94,6 +104,7 @@ html[data-theme=light] .lbl{background:rgba(255,255,255,.75)}
   </div>
   <div class="stage3d" id="stage3d" role="img" aria-label="Kaan&#39;ın dünyası: kira evi, kart borcu kulesi, birikim sütunları ve Güvenlik Günü ile yükselen güneş"></div>
   <div id="app" aria-live="polite"></div>
+  <div class="shade" id="shade"></div>
   <p class="legal">Hayali bir senaryodur, yatırım tavsiyesi değildir. Hiçbir ürün, fon ya da hisse önerilmez. Rakamlar 2026 varsayımlarıdır; maaş, kira ve fiyatlar iki yıl sabit tutulur.</p>
 </main>
 
@@ -183,7 +194,14 @@ const POOLS={Munger:['M1','M2','M3','M4'],Taleb:['T1','T2','T3','T4'],Tuzak:['X1
 
 function pay(s,amt){let a=Math.min(s.cash,amt);s.cash-=a;amt-=a;a=Math.min(s.reserve,amt);s.reserve-=a;amt-=a;s.card+=amt}
 
-let S,q,picks,last,events;
+let S,q,picks,last,events,zoomTimer;
+const st=$('stage3d'),shade=$('shade');
+if(st){st.insertAdjacentHTML('beforeend','<span class="st-btn st-hint">Büyüt</span><button class="st-btn st-x" aria-label="Küçült">Kapat</button>');}
+const top0=()=>{if(scrollY)scrollTo(0,0)};
+function stageMode(m){if(!st)return;clearTimeout(zoomTimer);st.classList.remove('mini','zoom');if(m)st.classList.add(m);shade.classList.toggle('on',m==='zoom')}
+function autoMini(ms){clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>{if(st.classList.contains('zoom'))stageMode('mini')},ms)}
+if(st){st.addEventListener('click',e=>{if(st.classList.contains('mini'))stageMode('zoom');else if(st.classList.contains('zoom'))stageMode('mini')});
+  shade.onclick=()=>stageMode('mini');addEventListener('keydown',e=>{if(e.key==='Escape'&&st.classList.contains('zoom'))stageMode('mini')});}
 
 function offer(){
   const used=new Set(picks.map(p=>p.id)),out=[];
@@ -208,7 +226,7 @@ function strip(prev){
 
 function intro(){
   S=K.newState();S.flags={};q=0;picks=[];events=[];
-  S3.reset();S3.setState(S);
+  S3.reset();S3.setState(S);stageMode('');
   $('strip').hidden=true;
   app.innerHTML=`<section class="panel">
     <p class="kick">Bir para oyunu · yaklaşık 3 dakika</p>
@@ -239,7 +257,7 @@ function choose(){
   if(SHOCK){const before=S.card,sv=K.savings(S);pay(S,SHOCK[0]);const oc=S.card-before;
     events.push({bad:oc>0,t:`${SHOCK[1]}: ${T(SHOCK[0])}. `+(oc<=0?'Birikimden ödendi, borç büyümedi.':oc<SHOCK[0]?`${T(SHOCK[0]-oc)} birikimden, ${T(oc)} karttan; kartta faiz işleyecek.`:'Kenarda para yoktu, tamamı karta yazıldı ve faiz işleyecek.')});
     S.hist[S.hist.length-1]={...S.hist.at(-1),card:S.card,cash:S.cash,reserve:S.reserve};}
-  strip(null);S3.setState(S);
+  strip(null);S3.setState(S);stageMode('mini');top0();
   if(events.some(e=>e.bad))S3.flash('bad');else if(events.length&&S.side.hit)S3.flash('good');
   const ids=offer();
   app.innerHTML=`<section class="panel">
@@ -263,7 +281,8 @@ function play(id){
   for(let i=0;i<3;i++){const r=K.step(S);for(const k in agg)if(k!=='free')agg[k]+=r[k]||0;agg.free+=Math.max(0,r.toCash-r.saved)}
   q++;last={prev,agg,id};
   if(c.who==='Tuzak')S3.flash('bad');
-  S3.flow(agg,()=>S3.setState(S));
+  stageMode('zoom');
+  S3.flow(agg,()=>{S3.setState(S);autoMini(1600)});
   result();
 }
 
@@ -314,9 +333,8 @@ function result(){
     ${gauge()}${spark()}
     <div class="row"><button class="primary" id="next">${q>=8?'İşten çıkarılma sınavına geç':'Sonraki çeyrek'}</button></div>
   </section>`;
-  drawSpark();
-  scrollTo({top:0,behavior:'smooth'});
-  $('next').onclick=q>=8?final:()=>{choose();scrollTo({top:0,behavior:'smooth'})};
+  drawSpark();top0();
+  $('next').onclick=q>=8?final:choose;
 }
 
 function final(){
@@ -335,7 +353,7 @@ function final(){
   const traps=picks.filter(p=>CARDS[p.id].who==='Tuzak').length;
   const no=days>=90?'Evet':days>=30?'Zor':'Hayır';
   const title=S.card===0&&days>=90?'Antikırılgan Kaan':S.card===0?'Kanaması durdu, kalkanı eksik':sav>S.card?'Yedeği var ama borcu da var':S.card>=100000?'Kanama sürüyor':'Borç eriyor ama yavaş';
-  strip(last.prev);S3.setState(S);S3.finale(ok);
+  strip(last.prev);S3.setState(S);stageMode('zoom');S3.finale(ok);autoMini(4200);top0();
   const mo=Array.from({length:Math.max(search,Math.min(12,Math.ceil(lasts)))},(_,i)=>`<i class="${i<Math.floor(lasts)?'ok':i<search?'no':''}">${i+1}</i>`).join('');
   const share=`Kaan'ın İki Yılı oyununda sonucum: ${title}. Kart borcu ${T(S.card)}, birikim ${T(sav)}, Güvenlik Günü ${N(days)}. İşten çıkarılınca: ${verdict.toLowerCase()}.`;
   app.innerHTML=`<section class="panel">
@@ -368,9 +386,8 @@ function final(){
     <p class="muted" id="copied" style="font-size:14px;margin-top:8px"></p>
     <div class="cta"><h3>Peki senin Güvenlik Günün kaç?</h3><p class="muted">Before Monday, gelirin bugün dursa kaç gün dayanacağını gösterir ve her kararın bu sayıyı nasıl değiştirdiğini önceden hesaplar.</p><div class="row"><a class="btn primary" href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" target="_blank" rel="noopener">App Store’dan indir</a></div></div>
   </section>`;
-  $('again').onclick=()=>{last=null;intro();scrollTo({top:0})};
+  $('again').onclick=()=>{last=null;intro();top0()};
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('copied').textContent='Kopyalandı.'}catch(e){$('copied').textContent=share}};
-  scrollTo({top:0,behavior:'smooth'});
 }
 
 $('theme').onclick=()=>{const h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('bm_theme',n)}catch(e){}drawSpark();S3.theme()};
