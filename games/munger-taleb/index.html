@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaan'ın İki Yılı — Before Monday</title>
+<meta name="claude:search" content="Kaan'ın İki Yılı: brüt 100 bin TL maaşla ayı sıfırla kapatan hayali bir beyaz yakanın iki yılını çeyrek çeyrek yönettiğin kısa bir para oyunu. Her üç ayda bir kart seçilir, maaşın nereye gittiği ve Güvenlik Günleri gösterilir, sonda işten çıkarılma sınavı ve karne gelir. Munger ve Taleb'in para kurallarından esinlenen bir karar simülasyonu.">
+<meta name="description" content="Brüt 100 bin TL maaşla ayı sıfırla kapatan Kaan'ın iki yılını sen yönet. Her üç ayda bir kararını ver, sonunda işten çıkarılma sınavında kaç gün dayandığını gör.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#140C09">
+<meta property="og:site_name" content="Before Monday">
+<meta property="og:title" content="Kaan'ın İki Yılı — Before Monday">
+<meta property="og:description" content="Ayı sıfırla kapatan Kaan'ın iki yılını sen yönet. Sonunda işten çıkarılırsa kaç gün dayanacak?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<script>try{var t=localStorage.getItem('bm_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/beforemonday-mark.svg">
+<style>
+/* VOICE  everyday game, warm and observational like the Before Monday site, never judging Kaan
+   IDEA   a quarterly bank statement that turns into a report card
+   PICTURE where the salary went this quarter (flow bars) + the Safety Days scale from the app
+   COLOUR site tokens: deep warm brown ground, vermilion→amber gradient, zone colours red→green
+   TYPE   Space Grotesk display, Hanken Grotesk text, Space Mono for money
+   LAYOUT one centred column (max 760px), status strip on top, the screen's single task below */
+:root{--vermilion:#FF4D2E;--amber:#FF8A3D;--grad:linear-gradient(135deg,#FF4D2E,#FF8A3D);--bg:#140C09;--surface:#221610;--text:#FDF6F0;--muted:#B8A79D;--line:#3D2A21;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--accent:#FF8163;--z1:#FF4D2E;--z2:#FF8163;--z3:#FF8A3D;--z4:#4FB489;--z5:#2E7D5B;--good:#4FB489;color-scheme:dark}
+html[data-theme=light]{--bg:#FDF6F0;--surface:#FFFFFF;--text:#1A0E0A;--muted:#7A6459;--line:#EADFD5;--card:rgba(255,255,255,.75);--card2:#FFFFFF;--accent:#D93916;--z4:#2E7D5B;--z5:#1F6B54;--good:#2E7D5B;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{background:var(--bg);color:var(--text)}
+body{font:17px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1}
+.num{font-family:'Space Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.3px;white-space:nowrap}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+button,a.btn{font:700 16px 'Hanken Grotesk',sans-serif;min-height:48px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.primary,a.btn.primary{background:var(--grad);border:0;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:16px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font:700 19px 'Space Grotesk',sans-serif}
+.logo em{font-style:normal;color:var(--accent)}
+.logo svg{width:32px;height:32px}
+.top button{min-height:40px;padding:0 12px;font-size:14px}
+</style>
+<header class="top">
+  <a class="logo" href="../../?lang=tr" aria-label="Before Monday ana sayfa">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="10" y1="7" x2="54" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#FF4D2E"/><stop offset="1" stop-color="#D62E10"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#g1)"/><path d="M20 15v26.5C20 48.4 25.6 54 32.5 54S45 48.4 45 41.5 39.4 29 32.5 29H27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 42a6 6 0 0 1 12 0H28Z" fill="#FFD27F"/></svg>
+    <span>before<em>monday</em></span>
+  </a>
+  <button id="theme" aria-label="Açık / koyu tema">Tema</button>
+</header>
+
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:18px;position:sticky;top:8px;z-index:2}
+.strip div{display:flex;flex-direction:column}
+.strip span{font-size:13px;color:var(--muted)}
+.strip b{font-size:clamp(15px,2.6vw,20px)}
+.strip .d{font-size:13px;font-family:'Space Mono',monospace}
+.up{color:var(--good)}.dn{color:var(--z1)}
+@media(max-width:520px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));position:static}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px)}
+.kick{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:6px}
+.big{font-size:clamp(32px,6vw,48px);font-weight:700;margin-bottom:12px;text-wrap:balance}
+.lead{font-size:18px;color:var(--text);max-width:60ch}
+.muted{color:var(--muted)}
+.event{border-left:4px solid var(--vermilion);background:var(--card);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.event.good{border-color:var(--good)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.legal{font-size:13px;color:var(--muted);margin-top:22px;text-align:center}
+</style>
+<main class="wrap">
+  <div class="strip" id="strip" hidden>
+    <div><span>Kart borcu</span><b class="num" id="sCard"></b><i class="d" id="dCard"></i></div>
+    <div><span>Birikim</span><b class="num" id="sSav"></b><i class="d" id="dSav"></i></div>
+    <div><span>Güvenlik Günü</span><b class="num" id="sDays"></b><i class="d" id="dDays"></i></div>
+    <div><span>Ödenen faiz</span><b class="num" id="sInt"></b><i class="d" id="sWhen"></i></div>
+  </div>
+  <div id="app" aria-live="polite"></div>
+  <p class="legal">Hayali bir senaryodur, yatırım tavsiyesi değildir. Hiçbir ürün, fon ya da hisse önerilmez. Rakamlar 2026 varsayımlarıdır; maaş, kira ve fiyatlar iki yıl sabit tutulur.</p>
+</main>
+
+<style>
+.intro-fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.intro-fig div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.intro-fig b{display:block;font-size:clamp(20px,4vw,28px)}
+.intro-fig span{font-size:14px;color:var(--muted)}
+.rules{padding-left:1.2em;margin-top:10px}
+.rules li{margin:6px 0}
+@media(max-width:520px){.intro-fig{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;gap:12px;margin-top:16px}
+.cardb{display:block;text-align:left;width:100%;min-height:0;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-weight:400;transition:transform .15s,border-color .15s}
+.cardb:hover{border-color:var(--amber);transform:translateY(-2px)}
+.cardb h3{font-size:20px;margin-bottom:6px}
+.cardb p{color:var(--muted);font-size:16px}
+.reveal{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px}
+.tag{flex:none;font:700 13px 'Space Grotesk',sans-serif;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line)}
+.tag.Munger{color:#7FB2FF;border-color:#7FB2FF}.tag.Taleb{color:var(--good);border-color:var(--good)}.tag.Tuzak{color:var(--z1);border-color:var(--z1)}
+html[data-theme=light] .tag.Munger{color:#1C4FD8;border-color:#1C4FD8}
+.flow{margin-top:14px;display:grid;gap:7px}
+.fr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.fr .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.fr .bar i{display:block;height:100%;border-radius:7px;background:var(--muted)}
+.fr.rent i{background:var(--z1)}.fr.debt i{background:var(--z2)}.fr.save i{background:var(--good)}.fr.leak i{background:var(--z3)}.fr.bad i{background:var(--z1)}
+.fr small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:520px){.fr{grid-template-columns:minmax(0,1fr) auto}.fr .bar{grid-column:1/-1;grid-row:2}}
+.gauge{margin-top:22px}
+.gauge .track{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--z1) 0 8%,var(--z2) 8% 25%,var(--z3) 25% 50%,var(--z4) 50% 100%)}
+.gauge .mk{position:absolute;top:-6px;width:6px;height:26px;border-radius:3px;background:var(--text);transform:translateX(-50%);transition:left .6s}
+.gauge .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.gauge .ttl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.gauge .ttl b{font-size:clamp(26px,5vw,36px)}
+.spark{margin-top:18px;height:160px;position:relative}
+.spark svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<style>
+.verdict{font-size:clamp(34px,7vw,56px);font-weight:700;margin:6px 0 10px;text-wrap:balance}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.grid2 div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.grid2 span{font-size:13px;color:var(--muted);display:block}
+.grid2 b{font-size:clamp(18px,3.4vw,24px)}
+@media(max-width:560px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.test{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.months{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.months i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 13px 'Space Mono',monospace;font-style:normal;background:var(--line);color:var(--muted)}
+.months i.ok{background:var(--good);color:#fff}.months i.no{background:var(--z1);color:#fff}
+.picks{list-style:none;padding:0;display:grid;gap:6px;margin-top:10px}
+.picks li{display:flex;gap:10px;align-items:center;font-size:15px}
+.picks .q{font-family:'Space Mono',monospace;color:var(--muted);width:2.6em;flex:none}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.cmp th,.cmp td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cta{margin-top:22px;border-radius:22px;padding:22px;background:linear-gradient(135deg,rgba(255,77,46,.16),rgba(255,138,61,.1));border:1px solid var(--line)}
+.cta h3{font-size:24px;margin-bottom:6px}
+</style>
+
+<script src="engine.js"></script>
+<script>
+{
+const K=window.Kaan,$=id=>document.getElementById(id),app=$('app');
+const T=n=>K.tl(n),N=n=>K.num(n);
+
+const CARDS={
+  M1:{who:'Munger',title:'Kartı sadece karşılığı varsa kullan',desc:'Dışarıda yemek, hediye, indirimdeki kulaklık: hesapta parası yoksa yok. Karta her ay yazılan 4.000 TL yeni harcama durur.',note:'Munger: Zengin olmaya çalışmadan önce para kaybetmeyi bırak. Faiz sen uyurken de çalışır.',apply:s=>{s.hidden=0}},
+  M2:{who:'Munger',title:'Tersine çevir: nasıl daha fakir olurum?',desc:'"Kesin fakirleşmek isteseydim ne yapardım?" listesini yaz ve kendini yakala. Abonelikleri ve market sepetini kısarak ayda 3.000 TL bul.',note:'Munger: Neyin işe yarayacağını bulmak zordur, neyin batıracağını bulmak kolaydır.',apply:s=>{s.market-=2000;s.bills-=1000}},
+  M3:{who:'Munger',title:'Her boş lira en pahalı borca',desc:'Ay sonu ne artarsa önce kart borcuna gitsin. Borç bitince aynı para kenarda birikmeye başlar.',note:'Munger: Ayda %3,58 faizi geçecek getiri aramak yerine önce faizi durdur.',apply:s=>{s.route='kart'}},
+  M4:{who:'Munger',title:'Kariyer hendeği',desc:'Haftada 5 saatini şirkette az kişinin bildiği bir beceriye ver. Maaş değişmez, ama işini kaybedersen yeni iş iki kat hızlı gelir.',note:'Munger: Her gün uyandığından biraz daha bilgili yat. Hendeğin, kolay aşılmayan avantajındır.',apply:s=>{s.skill=true}},
+  T1:{who:'Taleb',title:'Yedeklilik: her ay 18.000 TL kenara',desc:'Getiri için değil, hayatta kalmak için. Ay sonu artanın ilk 18.000 lirası acil durum fonuna gider.',note:'Taleb: Doğa önemli her şeyi yedekli yapar. Kâğıt üzerinde verimsizdir, ta ki biri bozulana kadar.',apply:s=>{s.save=18000}},
+  T2:{who:'Taleb',title:'Via negativa: neyi bırakmalı?',desc:'"Şu fon uçacak" diyen hesapları takipten çık, oyunda derisi olmayanların tavsiyesini dinleme. Bundan sonra tuzak kartları gelmez.',note:'Taleb: İnsan çoğu zaman eklemekle değil, çıkarmakla iyileşir. Sonucuna katlanmayanın tavsiyesinin bedelini başkası öder.',apply:s=>{s.flags.noTraps=true}},
+  T3:{who:'Taleb',title:'Halterin küçük ucu: yan proje',desc:'Haftada birkaç akşam ve ayda 1.500 TL. Batarsa hayatın değişmez; tutarsa ayda 7.500 TL ek gelir getirir.',note:'Taleb: Maliyeti belli, getirisi açık uçlu küçük denemeler. Kaybı sınırlı, kazancı sınırsız.',apply:s=>{s.side.on=true}},
+  T4:{who:'Taleb',title:'Kirayı küçült',desc:'Sözleşme bitiyor. Daha küçük bir eve geç: kira 32.000 yerine 24.000 TL. Taşınma bir kerelik 15.000 TL.',note:'Taleb: Gelirinin yarısını yutan bir kalemi hiçbir getiri telafi edemez.',min:4,apply:s=>{s.rent=24000;pay(s,15000)}},
+  X1:{who:'Tuzak',title:'Telefon kampanyası',desc:'Yeni model çıktı. 12 taksit, ayda sadece 4.000 TL. "Zaten kartla ödüyorum, fark etmez."',note:'Küçük taksit, büyük toplam: 12 ay boyunca her ay 4.000 TL daha az.',apply:s=>{s.inst.push({amt:4000,left:12})}},
+  X2:{who:'Tuzak',title:'"Garantili" yeni fon',desc:'Takip ettiğin hesap ayda %5 getiri vaat ediyor. Birikimin varsa hepsini koy; yoksa karttan 30.000 TL nakit avans çekip yatır.',note:'Munger sorardı: Bunu öneren kişi ne kazanıyor? Taleb sorardı: Yanılırsa o ne kaybeder?',apply:s=>{const v=K.savings(s);if(v>=20000){s.trapLost+=v;s.cash=0;s.reserve=0}else{s.card+=30000;s.trapLost+=30000}s.flags.fund=true}},
+  X3:{who:'Tuzak',title:'Borçla araba',desc:'Plazada herkes arabayla geliyor. 36 ay, ayda 16.000 TL taksit. Yol masrafın 3.500 TL\'den 6.000 TL\'ye çıkıyor.',note:'Taleb\'in Kaan\'a bıraktırdığı ilk hayal buydu: borçla araba.',apply:s=>{s.inst.push({amt:16000,left:36});s.transport=6000}},
+  X4:{who:'Tuzak',title:'Taksitli tatil',desc:'Ekipte herkes gidiyor. 6 taksit, ayda 6.000 TL. "Bir kere yaşıyoruz."',note:'Altı ay boyunca maaşın bir parçası geçmiş bir tatile gider.',apply:s=>{s.inst.push({amt:6000,left:6})}},
+  ST:{who:'',title:'Olduğu gibi devam',desc:'Bu çeyrek hiçbir şeyi değiştirme.',note:'Hiçbir şey yapmamak da bir karardır.',apply:()=>{}}
+};
+const POOLS={Munger:['M1','M2','M3','M4'],Taleb:['T1','T2','T3','T4'],Tuzak:['X1','X2','X3','X4']};
+
+function pay(s,amt){let a=Math.min(s.cash,amt);s.cash-=a;amt-=a;a=Math.min(s.reserve,amt);s.reserve-=a;amt-=a;s.card+=amt}
+
+let S,q,picks,last,events;
+
+function offer(){
+  const used=new Set(picks.map(p=>p.id)),out=[];
+  for(const k of ['Munger','Taleb','Tuzak']){
+    if(k==='Tuzak'&&S.flags.noTraps)continue;
+    const id=POOLS[k].find(c=>!used.has(c)&&(CARDS[c].min??0)<=q);
+    if(id)out.push(id);
+  }
+  while(out.length<3&&!out.includes('ST'))out.push('ST');
+  const r=q%3;return out.slice(r).concat(out.slice(0,r));
+}
+
+function strip(prev){
+  $('strip').hidden=false;
+  const d=K.safetyDays(S),sv=K.savings(S);
+  $('sCard').textContent=T(S.card);$('sSav').textContent=T(sv);$('sDays').textContent=N(d)+' gün';$('sInt').textContent=T(S.interest);
+  const dl=(el,v,good)=>{el.textContent=v===0?'':(v>0?'+':'−')+N(Math.abs(v));el.className='d '+((v>0)===good?'up':'dn')};
+  if(prev){dl($('dCard'),S.card-prev.card,false);dl($('dSav'),sv-prev.sav,true);dl($('dDays'),d-prev.days,true)}
+  else{$('dCard').textContent=$('dSav').textContent=$('dDays').textContent=''}
+  $('sWhen').textContent=q>=8?'iki yılda':`${Math.floor(q/4)+1}. yıl, ${q%4+1}. çeyrek`;
+}
+
+function intro(){
+  S=K.newState();S.flags={};q=0;picks=[];events=[];
+  $('strip').hidden=true;
+  app.innerHTML=`<section class="panel">
+    <p class="kick">Bir para oyunu · yaklaşık 3 dakika</p>
+    <h1 class="big">Kaan'ın İki Yılı</h1>
+    <p class="lead">Kaan 31 yaşında, İstanbul'da bir plazada proje uzmanı. Brüt 100 bin lira kazanıyor, eline ortalama <b class="num">69.500 TL</b> geçiyor. Ama her ayın sonunda hesabında sıfır görüyor. İki yıl boyunca onun kararlarını sen vereceksin.</p>
+    <div class="intro-fig">
+      <div><b class="num">32.000 TL</b><span>kira, net maaşın %46'sı</span></div>
+      <div><b class="num">140.000 TL</b><span>kart borcu, ayda %3,58 faiz</span></div>
+      <div><b class="num">120.000 TL</b><span>fonda kilitli, ulaşılamıyor</span></div>
+    </div>
+    <ul class="rules">
+      <li>İki yıl, sekiz çeyrek. Her çeyreğin başında üç karttan birini seçersin.</li>
+      <li>Her çeyrek sonunda maaşın nereye gittiğini ve <b>Güvenlik Günü</b>'nü görürsün: gelir bugün dursa Kaan'ın temel giderlerini kaç gün karşılayabileceği.</li>
+      <li>İkinci yılın sonunda Kaan işten çıkarılır. Yeni iş bulana kadar dayanabilecek mi?</li>
+    </ul>
+    <div class="row"><button class="primary" id="go">Başla</button></div>
+  </section>`;
+  $('go').onclick=choose;
+}
+
+function choose(){
+  // çeyrek başı olayları
+  events=[];
+  if(S.flags.fund&&!S.flags.fundDone){S.flags.fundDone=true;events.push({bad:1,t:'"Garantili" fon işlemlere kapatıldı. İçerideki para kilitli; Kaan ikinci kez aynı tuzağa düştü.'})}
+  if(S.side.on&&!S.side.hit&&S.flags.sideQ!==undefined&&q>S.flags.sideQ&&Math.random()<.3){S.side.hit=true;events.push({t:'Yan proje tuttu: ilk düzenli müşteri geldi. Bundan sonra ayda +7.500 TL ek gelir.'})}
+  if(q===4)events.push({t:'İkinci yıl başlıyor. Kaan\'ın kira sözleşmesinin bitişi yaklaşıyor.'});
+  const SHOCK={2:[12000,'Çamaşır makinesi bozuldu'],5:[25000,'Diş tedavisi gerekti']}[q];
+  if(SHOCK){const before=S.card,sv=K.savings(S);pay(S,SHOCK[0]);const oc=S.card-before;
+    events.push({bad:oc>0,t:`${SHOCK[1]}: ${T(SHOCK[0])}. `+(oc<=0?'Birikimden ödendi, borç büyümedi.':oc<SHOCK[0]?`${T(SHOCK[0]-oc)} birikimden, ${T(oc)} karttan; kartta faiz işleyecek.`:'Kenarda para yoktu, tamamı karta yazıldı ve faiz işleyecek.')});
+    S.hist[S.hist.length-1]={...S.hist.at(-1),card:S.card,cash:S.cash,reserve:S.reserve};}
+  strip(null);
+  const ids=offer();
+  app.innerHTML=`<section class="panel">
+    <p class="kick">${q<4?'1':'2'}. yıl · ${q%4+1}. çeyrek · ${q+1}/8</p>
+    <h2 class="big">Bu çeyrek Kaan ne yapsın?</h2>
+    ${events.map(e=>`<p class="event ${e.bad?'':'good'}">${e.t}</p>`).join('')}
+    <div class="cards">${ids.map(id=>`<button class="cardb" data-id="${id}"><h3>${CARDS[id].title}</h3><p>${CARDS[id].desc}</p></button>`).join('')}</div>
+  </section>`;
+  app.querySelectorAll('.cardb').forEach(b=>b.onclick=()=>play(b.dataset.id));
+}
+
+function play(id){
+  const prev={card:S.card,sav:K.savings(S),days:K.safetyDays(S)};
+  const c=CARDS[id];c.apply(S);if(id==='T3')S.flags.sideQ=q;
+  picks.push({q,id});
+  const agg={income:0,rent:0,living:0,loan:0,inst:0,side:0,cardPay:0,extra:0,interest:0,saved:0,free:0,leak:0,borrow:0,hidden:0},hist=[];
+  for(let i=0;i<3;i++){const r=K.step(S);for(const k in agg)if(k!=='free')agg[k]+=r[k]||0;agg.free+=Math.max(0,r.toCash-r.saved)}
+  q++;last={prev,agg,id};
+  result();
+}
+
+function bars(a){
+  const inc=a.income,rows=[
+    ['rent','Kira',a.rent],['','Fatura, market, ulaşım',a.living],['debt','İhtiyaç kredisi',a.loan],
+    ['debt','Taksitler',a.inst],['','Yan proje masrafı',a.side],
+    ['debt','Kart ödemesi',a.cardPay+a.extra,`bunun ${N(a.interest)} TL'si faiz`],
+    ['save','Acil durum fonuna',a.saved],['save','Kenarda kalan',a.free],
+    ['leak','Fark etmeden harcandı',a.leak],['bad','Yetmedi, karta yazıldı',a.borrow]
+  ].filter(r=>r[2]>0.5);
+  return `<div class="flow">${rows.map(r=>`<div class="fr ${r[0]}"><span>${r[1]}${r[3]?`<small>${r[3]}</small>`:''}</span><span class="bar"><i style="width:${Math.min(100,r[2]/inc*100).toFixed(1)}%"></i></span><b class="num">${N(r[2])}</b></div>`).join('')}</div>`;
+}
+
+function gauge(){
+  const d=K.safetyDays(S),z=K.zone(d),pos=Math.min(100,d/365*100);
+  return `<div class="gauge"><div class="ttl"><span>Güvenlik Günü <span class="muted">· ${z.label}</span></span><b class="num">${N(d)} gün</b></div>
+  <div class="track"><i class="mk" style="left:${pos}%"></i></div>
+  <div class="ticks"><span>0</span><span>30</span><span>90</span><span>180</span><span>365+</span></div></div>`;
+}
+
+function spark(){
+  return `<div class="spark" id="spark" role="img" aria-label="Kart borcu ve birikimin aylara göre seyri"></div>`;
+}
+function drawSpark(){
+  const el=$('spark');if(!el)return;const W=el.clientWidth,H=el.clientHeight,h=S.hist,mx=Math.max(150000,...h.map(p=>Math.max(p.card,p.cash+p.reserve)));
+  const X=m=>8+m/24*(W-110),Y=v=>H-18-v/mx*(H-30);
+  const line=f=>h.map((p,i)=>`${i?'L':'M'}${X(p.m).toFixed(1)},${Y(f(p)).toFixed(1)}`).join('');
+  const lp=h.at(-1),cs=getComputedStyle(document.documentElement);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="8" x2="${X(24)}" y1="${H-18}" y2="${H-18}" stroke="var(--line)"/><line x1="${X(12)}" x2="${X(12)}" y1="6" y2="${H-18}" stroke="var(--line)" stroke-dasharray="3 4"/>
+  <path d="${line(p=>p.card)}" fill="none" stroke="var(--z1)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${line(p=>p.cash+p.reserve)}" fill="none" stroke="var(--good)" stroke-width="3" stroke-linejoin="round"/>
+  <text x="${X(lp.m)+8}" y="${Y(lp.card)+4}" fill="var(--z1)" font-size="13" font-weight="700">Kart borcu</text>
+  <text x="${X(lp.m)+8}" y="${Y(lp.cash+lp.reserve)+4+(Math.abs(Y(lp.card)-Y(lp.cash+lp.reserve))<16?16:0)}" fill="var(--good)" font-size="13" font-weight="700">Birikim</text>
+  <text x="${X(6)}" y="${H-2}" fill="var(--muted)" font-size="13" text-anchor="middle">1. yıl</text><text x="${X(18)}" y="${H-2}" fill="var(--muted)" font-size="13" text-anchor="middle">2. yıl</text></svg>`;
+}
+
+function result(){
+  const {agg,id,prev}=last,c=CARDS[id];
+  strip(prev);
+  app.innerHTML=`<section class="panel">
+    <p class="kick">${q<=4?'1':'2'}. yıl · ${(q-1)%4+1}. çeyrek bitti</p>
+    <h2 class="big">Üç ayda maaştan gelen: <span class="num grad">${N(agg.income)} TL</span></h2>
+    ${c.who?`<div class="reveal"><span class="tag ${c.who}">${c.who==='Tuzak'?'Tuzak':c.who+'\'ın kuralı'}</span><p>${c.note}</p></div>`:`<p class="muted" style="margin-bottom:14px">${c.note}</p>`}
+    <p class="muted">Bu para nereye gitti:</p>
+    ${bars(agg)}
+    ${agg.hidden>0?`<p class="muted" style="margin-top:10px;font-size:15px">Üstüne, dışarıda yemek ve indirimlerden karta <b class="num">${N(agg.hidden)} TL</b> yeni harcama yazıldı.</p>`:''}
+    ${gauge()}${spark()}
+    <div class="row"><button class="primary" id="next">${q>=8?'İşten çıkarılma sınavına geç':'Sonraki çeyrek'}</button></div>
+  </section>`;
+  drawSpark();
+  $('next').onclick=q>=8?final:()=>{choose();scrollTo({top:0,behavior:'smooth'})};
+}
+
+function final(){
+  const days=K.safetyDays(S),sav=K.savings(S),z=K.zone(days);
+  const search=S.skill?3:6;
+  const need=K.essentials(S)+S.inst.reduce((a,x)=>a+x.amt,0)+(S.card>0?9000:0)+(S.side.on?S.side.cost:0)-(S.side.hit?S.side.income:0);
+  const lasts=need<=0?99:sav/need,ok=lasts>=search;
+  const verdict=ok?'Kaan ayakta kaldı':lasts>=search/2?'Kaan yara aldı':'Kaan battı';
+  const ideal=K.run('mt',24).s;
+  const qOf=id=>{const p=picks.find(p=>p.id===id);return p?p.q:null};
+  const qd=qOf('M3'),qs=qOf('T1');
+  let order;
+  if(qd!==null&&(qs===null||qd<qs))order=qs!==null?'Önce borcu kapattın, sonra yedek kurdun. Videodaki Kaan da bu sırayı izledi.':'Borca saldırdın ama hiç bilinçli bir yedek kurmadın. Kenarda biriken para tesadüfen birikti.';
+  else if(qs!==null)order=`Önce yedek kurdun, sonra borca döndün. Kenara koyduğun her lira ayda %3,58 faizle yarıştı; iki yılda ${T(Math.max(0,S.interest-ideal.interest))} daha fazla faiz ödedin.`;
+  else order='Borca hiç doğrudan saldırmadın ve yedek de kurmadın. Kart faizi iki yıl boyunca işledi.';
+  const traps=picks.filter(p=>CARDS[p.id].who==='Tuzak').length;
+  const no=days>=90?'Evet':days>=30?'Zor':'Hayır';
+  const title=S.card===0&&days>=90?'Antikırılgan Kaan':S.card===0?'Kanaması durdu, kalkanı eksik':sav>S.card?'Yedeği var ama borcu da var':S.card>=100000?'Kanama sürüyor':'Borç eriyor ama yavaş';
+  strip(last.prev);
+  const mo=Array.from({length:Math.max(search,Math.min(12,Math.ceil(lasts)))},(_,i)=>`<i class="${i<Math.floor(lasts)?'ok':i<search?'no':''}">${i+1}</i>`).join('');
+  const share=`Kaan'ın İki Yılı oyununda sonucum: ${title}. Kart borcu ${T(S.card)}, birikim ${T(sav)}, Güvenlik Günü ${N(days)}. İşten çıkarılınca: ${verdict.toLowerCase()}.`;
+  app.innerHTML=`<section class="panel">
+    <p class="kick">Final · İkinci yılın son günü Kaan işten çıkarıldı</p>
+    <h2 class="verdict">${verdict}</h2>
+    <p class="lead">Profil: <b class="grad">${title}</b></p>
+    <div class="test">
+      <p>Yeni iş bulması <b>${search} ay</b> sürüyor${S.skill?' (kariyer hendeği sayesinde yarı yarıya kısa)':''}. Aylık zorunlu çıkışı <b class="num">${N(need)} TL</b>${S.side.hit?', yan proje geliri düşüldükten sonra':''}. Birikimi <b>${lasts>=99?'süresiz':lasts.toFixed(1).replace('.',',')+' ay'}</b> yetiyor.</p>
+      <div class="months" aria-label="Aylar: yeşil karşılanan, kırmızı karşılanamayan">${mo}</div>
+    </div>
+    <div class="grid2">
+      <div><span>Kart borcu</span><b class="num">${T(S.card)}</b></div>
+      <div><span>Birikim</span><b class="num">${T(sav)}</b></div>
+      <div><span>Güvenlik Günü</span><b class="num">${N(days)} gün</b><span>${z.label}</span></div>
+      <div><span>Ödenen kart faizi</span><b class="num">${T(S.interest)}</b></div>
+      <div><span>Fark etmeden harcanan</span><b class="num">${T(S.leaked)}</b></div>
+      <div><span>"Hayır" diyebilir mi?</span><b>${no}</b></div>
+    </div>
+    <p>${order}${traps?` ${traps} kez tuzağa düştün${S.trapLost?`; fonlara giden ${T(S.trapLost)} kilitli`:''}.`:' Hiç tuzağa düşmedin.'}</p>
+    <h3 style="margin-top:20px">Seçimlerin</h3>
+    <ul class="picks">${picks.map(p=>`<li><span class="q">Ç${p.q+1}</span>${CARDS[p.id].who?`<span class="tag ${CARDS[p.id].who}">${CARDS[p.id].who}</span>`:''}<span>${CARDS[p.id].title}</span></li>`).join('')}</ul>
+    <h3 style="margin-top:20px">Videodaki Kaan ile karşılaştır</h3>
+    <table class="cmp"><thead><tr><th></th><th>Sen</th><th>Videodaki Kaan</th></tr></thead><tbody>
+      <tr><td>Kart borcu</td><td class="num">${N(S.card)}</td><td class="num">0</td></tr>
+      <tr><td>Acil durum fonu</td><td class="num">${N(S.reserve)}</td><td class="num">${N(ideal.reserve)}</td></tr>
+      <tr><td>Ödenen kart faizi</td><td class="num">${N(S.interest)}</td><td class="num">${N(ideal.interest)}</td></tr>
+    </tbody></table>
+    <p class="muted" style="font-size:14px;margin-top:6px">Videodaki Kaan ilk gün üç Munger kararını birden aldı; oyunda her çeyrek tek karar alabiliyorsun.</p>
+    <div class="row"><button class="primary" id="again">Tekrar oyna</button><button id="copy">Sonucu kopyala</button></div>
+    <p class="muted" id="copied" style="font-size:14px;margin-top:8px"></p>
+    <div class="cta"><h3>Peki senin Güvenlik Günün kaç?</h3><p class="muted">Before Monday, gelirin bugün dursa kaç gün dayanacağını gösterir ve her kararın bu sayıyı nasıl değiştirdiğini önceden hesaplar.</p><div class="row"><a class="btn primary" href="../../?lang=tr#early-access">Erken erişime katıl</a></div></div>
+  </section>`;
+  $('again').onclick=()=>{last=null;intro();scrollTo({top:0})};
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('copied').textContent='Kopyalandı.'}catch(e){$('copied').textContent=share}};
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+$('theme').onclick=()=>{const h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('bm_theme',n)}catch(e){}drawSpark()};
+const ro=new ResizeObserver(()=>drawSpark());ro.observe(app);
+intro();
+}
+</script>
+</body>
+</html>

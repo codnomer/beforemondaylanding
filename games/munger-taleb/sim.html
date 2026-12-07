@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaan Anlatım Simülasyonu</title>
+<meta name="claude:search" content="Kaan'ın İki Yılı videosu için anlatım sırasında ekran kaydı alınan simülasyon. Bir ayın maaş takvimi, kart borcunun ay ay erimesi, iki yıllık borç ve birikim zaman çizgisi ve Munger ile Taleb sırasının karşılaştırması dört sahne olarak oynatılır. Klavye kısayollarıyla başlatılıp durdurulur.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  recording tool for a faceless finance video: big numbers, calm warm ground, nothing that needs explaining
+   IDEA   the scenes of the script played like a ledger that writes itself
+   PICTURE one large live figure per scene: the month bar, the melting debt, the two-year lines, the order duel
+   COLOUR Before Monday tokens: warm dark ground, vermilion for debt, green for savings, amber for spending
+   TYPE   Space Grotesk display, Hanken Grotesk text, Space Mono figures
+   LAYOUT 16:9 stage that fills the window, scene tabs and controls in a bar that H hides */
+:root{--bg:#140C09;--surface:#221610;--text:#FDF6F0;--muted:#B8A79D;--line:#3D2A21;--red:#FF4D2E;--soft:#FF8163;--amber:#FF8A3D;--green:#4FB489;--blue:#7FB2FF;--grad:linear-gradient(135deg,#FF4D2E,#FF8A3D);color-scheme:dark}
+html[data-theme=light]{--bg:#FDF6F0;--surface:#FFFFFF;--text:#1A0E0A;--muted:#7A6459;--line:#EADFD5;--green:#2E7D5B;--blue:#1C4FD8;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--text)}
+body{font:17px/1.5 'Hanken Grotesk',system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+.num{font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.5px}
+button{font:700 15px 'Hanken Grotesk',sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+button.on{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(2vw,16px);border-bottom:1px solid var(--line)}
+.bar.hide{display:none}
+.bar .sp{flex:1}
+.bar label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.bar input{accent-color:var(--amber);width:110px}
+.keys{color:var(--muted);font-size:13px;width:100%}
+</style>
+<div class="bar" id="bar">
+  <button data-v="ay" class="on">1 · Kaan'ın ayı</button>
+  <button data-v="borc">2 · Borç eriyor</button>
+  <button data-v="iki">3 · İki yıl</button>
+  <button data-v="sira">4 · Sıra</button>
+  <span class="sp"></span>
+  <button id="play">▶ Oynat</button>
+  <button id="reset">↺</button>
+  <label>Hız <input type="range" id="speed" min="0.5" max="6" step="0.5" value="2"></label>
+  <button id="theme">Tema</button>
+  <p class="keys">Boşluk oynat/durdur · ← → bir adım · R baştan · 1–4 sahne · H bu çubuğu gizle (temiz kayıt)</p>
+</div>
+
+<style>
+.stage{flex:1;display:flex;flex-direction:column;padding:clamp(16px,3vw,44px) max(3vw,16px);gap:clamp(12px,2vw,24px);min-height:560px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px}
+.head h1{font-size:clamp(30px,4vw,56px);font-weight:700;max-width:22ch;text-wrap:balance}
+.head p{color:var(--muted);font-size:clamp(15px,1.4vw,19px);margin-top:6px}
+.clock{font:700 clamp(26px,3vw,44px) 'Space Grotesk',sans-serif;white-space:nowrap}
+.clock small{display:block;font:500 14px 'Hanken Grotesk',sans-serif;color:var(--muted);text-align:right}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.fig span{display:block;color:var(--muted);font-size:14px}
+.fig b{font-size:clamp(24px,3vw,44px)}
+.fig i{display:block;font-style:normal;color:var(--muted);font-size:14px}
+.red{color:var(--red)}.green{color:var(--green)}.amber{color:var(--amber)}.blue{color:var(--blue)}
+.pic{position:relative;flex:1;min-height:300px}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{min-height:28px;font-size:clamp(16px,1.6vw,21px);font-weight:600}
+</style>
+<main class="stage">
+  <div class="head"><div><h1 id="title"></h1><p id="sub"></p></div><div class="clock" id="clock"></div></div>
+  <div class="figs" id="figs"></div>
+  <div class="pic"><svg id="svg" role="img"></svg></div>
+  <p class="note" id="note" aria-live="polite"></p>
+</main>
+
+<script src="engine.js"></script>
+<script>
+{
+const K=window.Kaan,$=id=>document.getElementById(id),N=K.num;
+const MT=K.run('mt',24),TM=K.run('tm',24),NO=K.run('none',24);
+const MONTH=[{d:1,a:69500,t:'Maaş yattı',k:'in'},{d:2,a:-32000,t:'Kira'},{d:3,a:-3500,t:'Ulaşım'},{d:5,a:-9500,t:'Kredi taksiti'},{d:8,a:-2250,t:'Market'},{d:10,a:-9000,t:'Kart: 5.012 TL\'si faiz'},{d:12,a:-6500,t:'Fatura, aidat, abonelik'},{d:15,a:-2250,t:'Market'},{d:22,a:-2250,t:'Market'},{d:25,a:-2250,t:'Market. Ay sonu: 0'}];
+const CARDSP=[{d:6,t:'Dışarıda yemek'},{d:13,t:'Doğum günü hediyesi'},{d:19,t:'İndirimde kulaklık'},{d:27,t:'Dışarıda yemek'}];
+const V={
+  ay:{max:30,unit:'gün',title:'Brüt 100.000 TL. Ay sonu: 0 TL.',sub:'Net 69.500 TL, ayın 25\'inde biter. Görünmeyen harcamalar karta gider.'},
+  borc:{max:12,unit:'ay',title:'140.000 TL kart borcu, ayda %3,58 faiz',sub:'Munger yılı: 8 ay 12.000 TL, kredi bitince 21.500 TL ödeme.'},
+  iki:{max:24,unit:'ay',title:'İki yıl: önce Munger, sonra Taleb',sub:'Maaş, kira ve fiyatlar sabit. Değişen tek şey paranın nereye gittiği.'},
+  sira:{max:24,unit:'ay',title:'Sıra ters olsaydı?',sub:'Aynı kesintiler, aynı maaş. Çizgi net durum: birikim eksi kart borcu.'}
+};
+let view='ay',t=0,playing=false,last=0;
+const svg=$('svg'),cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fig=(l,v,c,i)=>`<div class="fig"><span>${l}</span><b class="num ${c||''}">${v}</b>${i?`<i>${i}</i>`:''}</div>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function lerpHist(h,x,f){const i=Math.floor(x),a=h[Math.min(i,h.length-1)],b=h[Math.min(i+1,h.length-1)],u=x-i;return f(a)+(f(b)-f(a))*u}
+
+function drawAy(W,H){
+  const day=Math.floor(t),bal=MONTH.filter(e=>e.d<=day).reduce((s,e)=>s+e.a,0);
+  const ml=16,mr=16,top=24,bh=Math.min(90,H*.22),cw=(W-ml-mr)/30;
+  let s=`<rect x="${ml}" y="${top}" width="${W-ml-mr}" height="${bh}" rx="14" fill="${cv('--line')}"/>`;
+  s+=`<rect x="${ml}" y="${top}" width="${(W-ml-mr)*bal/69500}" height="${bh}" rx="14" fill="${bal>0?cv('--green'):cv('--red')}" style="transition:width .3s"/>`;
+  s+=`<text x="${ml+16}" y="${top+bh/2+12}" font-family="Space Mono" font-size="${Math.min(36,bh*.42)}" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:3px">${N(bal)} TL</text>`;
+  const gy=top+bh+34,gh=Math.max(60,H-gy-70);
+  for(let d=1;d<=30;d++){
+    const x=ml+(d-1)*cw,past=d<=day,ev=MONTH.find(e=>e.d===d),cp=CARDSP.find(e=>e.d===d);
+    s+=`<rect x="${x+2}" y="${gy}" width="${cw-4}" height="${gh}" rx="8" fill="${past?cv('--surface'):'none'}" stroke="${d===day?cv('--amber'):cv('--line')}" stroke-width="${d===day?3:1}"/>`;
+    s+=`<text x="${x+cw/2}" y="${gy+20}" text-anchor="middle" font-size="14" fill="${cv('--muted')}" font-family="Space Mono">${d}</text>`;
+    if(ev&&past){const h=Math.min(gh-34,Math.abs(ev.a)/32000*(gh-34));s+=`<rect x="${x+cw*.22}" y="${gy+gh-h-6}" width="${cw*.56}" height="${h}" rx="4" fill="${ev.k?cv('--green'):cv('--red')}"/>`}
+    if(cp&&past)s+=`<circle cx="${x+cw/2}" cy="${gy+40}" r="${Math.min(8,cw*.25)}" fill="${cv('--amber')}"/>`;
+  }
+  svg.innerHTML=s;
+  const ev=[...MONTH].reverse().find(e=>e.d<=day),cp=CARDSP.filter(e=>e.d<=day);
+  $('figs').innerHTML=fig('Hesaptaki para',N(bal)+' TL',bal>0?'green':'red')+fig('Kart borcu','140.000 TL','red','her ay ödeniyor ama küçülmüyor')+fig('Karta yazılan',cp.length?N(cp.length*1000)+' TL':'0 TL','amber',cp.length?cp.map(c=>c.t).join(', '):'yemek, hediye, indirim');
+  $('note').textContent=ev?`${ev.d}. gün · ${ev.t}${ev.a<0?': −'+N(-ev.a)+' TL':''}`:'';
+}
+
+function chart(W,H,series,opt){
+  const ml=70,mr=W<640?96:150,mt=16,mb=34,pw=W-ml-mr,ph=H-mt-mb,mx=opt.max,mn=opt.min||0;
+  const X=m=>ml+m/opt.months*pw,Y=v=>mt+ph-(v-mn)/(mx-mn)*ph;
+  let s='';
+  for(let v=mn;v<=mx;v+=opt.step){s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0&&mn<0?cv('--muted'):cv('--line')}"/><text x="${ml-10}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="${cv('--muted')}" font-family="Space Mono">${v?(v<0?'−':'')+N(Math.abs(v)/1000)+'k':'0'}</text>`}
+  if(opt.months===24){s+=`<line x1="${X(12)}" x2="${X(12)}" y1="${mt}" y2="${mt+ph}" stroke="${cv('--muted')}" stroke-dasharray="4 6"/>`;
+    (opt.years||['1. yıl','2. yıl']).forEach((l,i)=>s+=`<text x="${X(6+12*i)}" y="${H-8}" text-anchor="middle" font-size="15" font-weight="700" fill="${cv('--muted')}">${l}</text>`)}
+  else for(let m=0;m<=opt.months;m+=W<640?2:1)s+=`<text x="${X(m)}" y="${H-8}" text-anchor="middle" font-size="14" fill="${cv('--muted')}" font-family="Space Mono">${m}</text>`;
+  const labs=[];
+  for(const se of series){
+    const pts=[];for(let m=0;m<=Math.floor(t);m++)pts.push([m,se.h[m]]);if(t%1)pts.push([t,lerpHist(se.h,t,x=>x)]);
+    if(se.ghost){const all=se.h.map((v,m)=>`${m?'L':'M'}${X(m)},${Y(v)}`).join('');s+=`<path d="${all}" fill="none" stroke="${se.c}" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>`}
+    s+=`<path d="${pts.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="${se.c}" stroke-width="${se.w||4}" stroke-linejoin="round" stroke-linecap="round" ${se.dash?'stroke-dasharray="10 7"':''}/>`;
+    const lp=pts.at(-1);labs.push({y:Y(lp[1]),x:X(lp[0])+10,t:se.n,v:lp[1],c:se.c});
+  }
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<38)labs[i].y=labs[i-1].y+38;
+  for(const l of labs){s+=`<text x="${l.x}" y="${l.y-4}" font-size="14" font-weight="700" fill="${l.c}">${l.t}</text><text x="${l.x}" y="${l.y+16}" font-size="16" font-weight="700" fill="${l.c}" font-family="Space Mono">${N(l.v)}</text>`}
+  svg.innerHTML=s;
+}
+
+function drawBorc(W,H){
+  const m=Math.floor(t),h=MT.s.hist,r=MT.recs;
+  chart(W,H,[{h:NO.s.hist.slice(0,13).map(p=>p.card),c:cv('--muted'),n:'Hiçbir şey yapmasa',w:3,dash:1},{h:h.slice(0,13).map(p=>p.card),c:cv('--red'),n:'Munger yılı'}],{months:12,max:160000,step:40000});
+  const intSoFar=r.slice(0,m).reduce((a,x)=>a+x.interest,0),cur=r[Math.max(0,m-1)];
+  $('figs').innerHTML=fig('Kart borcu',N(h[m].card)+' TL','red')+fig('Bu ay işleyen faiz',m?N(cur.interest)+' TL':'—','amber',m?`${m}. ay`:'ayda %3,58')+fig('Bu ay ödenen',m?N(cur.cardPay+cur.extra)+' TL':'—','',m>8?'kredi bitti, 9.500 TL karta':'9.000 asgari + 3.000 kesinti')+fig('Ödenen toplam faiz',N(intSoFar)+' TL','amber','yapmasa 12 ayda 60.176 TL');
+  $('note').textContent=m>=12?'12. ay: borç sıfır. O yıl yine de 39.404 TL faiz ödendi.':m>=9?'Kredi bitti, boşalan 9.500 TL de karta gidiyor.':m?'Faiz her ay biraz daha küçülüyor.':'';
+}
+
+function drawIki(W,H){
+  const m=Math.floor(t),h=MT.s.hist;
+  chart(W,H,[{h:h.map(p=>p.card),c:cv('--red'),n:'Kart borcu'},{h:h.map(p=>p.reserve),c:cv('--green'),n:'Acil durum fonu'}],{months:24,max:240000,step:40000,years:['Yıl 1 · Munger','Yıl 2 · Taleb']});
+  const p=h[m],mo=p.reserve/48000;
+  $('figs').innerHTML=fig('Kart borcu',N(p.card)+' TL','red')+fig('Acil durum fonu',N(p.reserve)+' TL','green',m>12?'her ay 18.000 TL':'')+fig('Dayanıklılık',mo>=1?Math.floor(mo)+' ay':'1 aydan az','green','aylık zorunlu gider 48.000 TL')+fig('Ödenen kart faizi',N(p.interest)+' TL','amber');
+  $('note').textContent=m>=24?'İki yıl sonunda: borç 0, acil durum fonu 216.000 TL. Maaş bir lira bile artmadı.':m>=12?'Taleb yılı: borç yok, şimdi yedek kuruluyor.':m?'Munger yılı: önce kanamayı durdur.':'';
+}
+
+function drawSira(W,H){
+  const m=Math.floor(t),a=MT.s.hist,b=TM.s.hist,net=p=>p.cash+p.reserve-p.card;
+  chart(W,H,[{h:a.map(net),c:cv('--green'),n:'Önce Munger'},{h:b.map(net),c:cv('--blue'),n:'Önce Taleb'}],{months:24,min:-160000,max:320000,step:80000,years:['Yıl 1','Yıl 2']});
+  const pa=a[m],pb=b[m];
+  $('figs').innerHTML=fig('Önce Munger: net durum',N(net(pa))+' TL','green',`faiz ${N(pa.interest)} TL`)+fig('Önce Taleb: net durum',N(net(pb))+' TL','blue',`faiz ${N(pb.interest)} TL`)+fig('Fark',N(net(pa)-net(pb))+' TL','amber','tamamı fazladan ödenen faiz');
+  $('note').textContent=m>=24?`Önce yedek biriktiren Kaan, kenardaki parası %3,58 faizle yarışırken ${N(pb.interest-pa.interest)} TL fazla faiz ödedi.`:m>=12&&m<14?'Taleb-önce yolunda kart borcu hâlâ 81.501 TL; yedekte 74.000 TL bekliyor.':'';
+}
+
+function render(){
+  const v=V[view];$('title').textContent=v.title;$('sub').textContent=v.sub;
+  const n=Math.floor(t);$('clock').innerHTML=`${n}. ${v.unit}<small>/ ${v.max}</small>`;
+  const r=svg.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  ({ay:drawAy,borc:drawBorc,iki:drawIki,sira:drawSira})[view](r.width,r.height);
+}
+function setView(v){view=v;t=0;setPlay(false);document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()}
+function setPlay(p){playing=p&&t<V[view].max;$('play').textContent=playing?'❚❚ Durdur':'▶ Oynat';if(playing){last=performance.now();requestAnimationFrame(loop)}}
+function loop(now){if(!playing)return;t=Math.min(V[view].max,t+(now-last)/1000*+$('speed').value);last=now;render();if(t>=V[view].max)setPlay(false);else requestAnimationFrame(loop)}
+function stepBy(d){setPlay(false);t=Math.max(0,Math.min(V[view].max,Math.round(t)+d));render()}
+
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$('play').onclick=()=>setPlay(!playing);$('reset').onclick=()=>{t=0;setPlay(false);render()};
+$('theme').onclick=()=>{const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');render()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();document.activeElement?.blur?.();setPlay(!playing)}else if(k==='arrowright')stepBy(1);else if(k==='arrowleft')stepBy(-1);
+  else if(k==='r'){t=0;setPlay(false);render()}else if(k==='h')$('bar').classList.toggle('hide');else if('1234'.includes(k)&&k)setView(['ay','borc','iki','sira'][+k-1]);render()});
+addEventListener('keyup',e=>{if(e.key===' ')e.preventDefault()});
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const ro=new ResizeObserver(render);ro.observe(svg);
+render();document.fonts?.ready.then(render);
+}
+</script>
+</body>
+</html>
