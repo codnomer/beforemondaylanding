@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Before Monday app icon">
+  <title>Before Monday</title>
+  <rect width="1024" height="1024" fill="#1A0E0A"></rect>
+  <mask id="bmd" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <rect x="102" y="382" width="820" height="260" rx="130" fill="#fff"></rect>
+    <rect x="261" y="322" width="78" height="220" rx="39" fill="#000"></rect>
+    <rect x="431" y="322" width="78" height="220" rx="39" fill="#000"></rect>
+    <rect x="601" y="322" width="78" height="220" rx="39" fill="#000"></rect>
+    <rect x="761" y="322" width="78" height="380" rx="39" fill="#000"></rect>
+  </mask>
+  <rect width="1024" height="1024" fill="#FF4D2E" mask="url(#bmd)"></rect>
+</svg>

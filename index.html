@@ -7,7 +7,7 @@
 
   <!-- ===== SEO ===== -->
   <title>Before Monday — If your income stopped tomorrow, how many days would you last?</title>
-  <meta name="description" content="Before Monday is a financial decision simulator. It turns your money into Safety Days — the number of days you could survive if your income stopped — and shows how every decision changes that number. Coming soon to App Store and Google Play." />
+  <meta name="description" content="Before Monday is a financial decision simulator. It turns your money into Safety Days — the number of days you could survive if your income stopped — and shows how every decision changes that number. Now on the App Store for iPhone; Android coming soon." />
   <meta name="keywords" content="financial resilience, safety days, financial decision simulator, personal finance app, emergency fund, before monday" />
   <link rel="canonical" href="https://beforemonday.netlify.app/" />
   <link rel="alternate" hreflang="en" href="https://beforemonday.netlify.app/" />
@@ -19,7 +19,7 @@
   <!-- Open Graph -->
   <meta property="og:site_name" content="Before Monday" />
   <meta property="og:title" content="Before Monday — Financial Decision Simulator" />
-  <meta property="og:description" content="If your income stopped tomorrow, how many days would you last? Simulate your decisions. See your future. Coming soon to App Store & Google Play." />
+  <meta property="og:description" content="If your income stopped tomorrow, how many days would you last? Simulate your decisions. See your future. Now on the App Store." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://beforemonday.netlify.app/" />
   <meta property="og:image" content="https://beforemonday.netlify.app/assets/og.png" />
@@ -50,14 +50,16 @@
         "name": "Before Monday",
         "description": "A financial decision simulator that converts your finances into Safety Days — the number of days you could maintain essential living expenses if your income stopped today — and shows how each decision (a big purchase, a new debt, a rent increase) changes that number before you make it.",
         "applicationCategory": "FinanceApplication",
-        "operatingSystem": "iOS, Android",
+        "operatingSystem": "iOS",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
-          "availability": "https://schema.org/PreOrder"
+          "availability": "https://schema.org/InStock"
         },
-        "url": "https://beforemonday.netlify.app/"
+        "url": "https://beforemonday.netlify.app/",
+        "downloadUrl": "https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659",
+        "installUrl": "https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659"
       },
       {
         "@type": "FAQPage",
@@ -89,10 +91,10 @@
           },
           {
             "@type": "Question",
-            "name": "When does Before Monday launch?",
+            "name": "Where can I get Before Monday?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Before Monday is coming soon to the App Store and Google Play. You can join the early-access waitlist on beforemonday.netlify.app to be notified at launch."
+              "text": "Before Monday is available now on the App Store for iPhone, free to download: https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659 . The Android version is coming soon to Google Play; you can leave your email on beforemonday.netlify.app to be notified."
             }
           }
         ]
@@ -105,7 +107,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/svg+xml" href="assets/beforemonday-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/beforemonday-appicon-dark.svg" />
+  <link rel="apple-touch-icon" href="assets/beforemonday-appicon-1024-dark.png" />
 </head>
 <body>
 
@@ -157,7 +160,7 @@
   <!-- ====== NAV ====== -->
   <header class="nav">
     <a class="logo" href="#">
-      <img class="logo-mark" src="assets/beforemonday-mark.svg" alt="" width="36" height="36" />
+      <img class="logo-mark" src="assets/beforemonday-appicon-dark.svg" alt="" width="36" height="36" />
       <span class="logo-text">before<em>monday</em></span>
     </a>
     <nav class="nav-links">
@@ -173,7 +176,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9l-2.1 2.1m-10 10-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <button class="icon-btn lang-btn" id="langToggle" aria-label="Change language">TR</button>
-      <a href="#early-access" class="btn btn-sm btn-primary" data-i18n="nav_cta">Early access</a>
+      <a href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" class="btn btn-sm btn-primary" target="_blank" rel="noopener" data-i18n="nav_cta">Download</a>
     </div>
   </header>
 
@@ -270,15 +273,15 @@
           <input type="hidden" name="lang" value="" />
           <p class="hidden-field" hidden><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
           <input type="email" name="email" id="emailInput" placeholder="your email" data-i18n-ph="email_ph" autocomplete="email" required />
-          <button type="submit" class="btn btn-primary" data-i18n="join_btn">Join early access</button>
+          <button type="submit" class="btn btn-primary" data-i18n="join_btn">Notify me for Android</button>
         </form>
-        <p class="form-note" id="formNote" data-i18n="form_note">Be first in line. No spam — just the launch. 🚀</p>
+        <p class="form-note" id="formNote" data-i18n="form_note">On Android? Leave your email and we’ll tell you the day it lands on Google Play.</p>
 
         <div class="store-badges">
-          <div class="store-badge">
+          <a class="store-badge" href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            <div class="store-badge-text"><small>App Store</small><strong data-i18n="badge_soon">Coming soon</strong></div>
-          </div>
+            <div class="store-badge-text"><small>App Store</small><strong data-i18n="badge_ios">Download</strong></div>
+          </a>
           <div class="store-badge">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35m13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27m3.35-4.31c.34.27.59.68.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31M6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/></svg>
             <div class="store-badge-text"><small>Google Play</small><strong data-i18n="badge_soon">Coming soon</strong></div>
@@ -421,14 +424,15 @@
       <div class="final-card reveal">
         <h2 class="section-title" data-i18n="final_h">What's your number?</h2>
         <p class="final-sub" data-i18n="final_sub">Most people never find out. Be one of the first who do.</p>
+        <a href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="cta_download" style="margin-bottom:18px">Download on the App Store</a>
         <form class="email-form" id="emailForm2" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
           <input type="hidden" name="form-name" value="waitlist" />
           <input type="hidden" name="lang" value="" />
           <p class="hidden-field" hidden><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
           <input type="email" name="email" id="emailInput2" placeholder="your email" data-i18n-ph="email_ph" autocomplete="email" required />
-          <button type="submit" class="btn btn-primary" data-i18n="join_btn">Join early access</button>
+          <button type="submit" class="btn btn-primary" data-i18n="join_btn">Notify me for Android</button>
         </form>
-        <p class="form-note" id="formNote2" data-i18n="final_note">Coming soon to the App Store and Google Play.</p>
+        <p class="form-note" id="formNote2" data-i18n="final_note">On Android? Leave your email — Google Play is next.</p>
       </div>
     </section>
   </main>
@@ -436,7 +440,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <a class="logo" href="#">
-        <img class="logo-mark" src="assets/beforemonday-mark.svg" alt="" width="36" height="36" />
+        <img class="logo-mark" src="assets/beforemonday-appicon-dark.svg" alt="" width="36" height="36" />
         <span class="logo-text">before<em>monday</em></span>
       </a>
       <nav class="footer-links">

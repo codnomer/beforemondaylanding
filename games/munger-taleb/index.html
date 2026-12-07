@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="../../assets/beforemonday-mark.svg">
+<link rel="icon" type="image/svg+xml" href="../../assets/beforemonday-appicon-dark.svg">
+<link rel="apple-touch-icon" href="../../assets/beforemonday-appicon-1024-dark.png">
 <style>
 /* VOICE  everyday game, warm and observational like the Before Monday site, never judging Kaan
    IDEA   a quarterly bank statement that turns into a report card
@@ -50,7 +51,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 </style>
 <header class="top">
   <a class="logo" href="../../?lang=tr" aria-label="Before Monday ana sayfa">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="10" y1="7" x2="54" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#FF4D2E"/><stop offset="1" stop-color="#D62E10"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#g1)"/><path d="M20 15v26.5C20 48.4 25.6 54 32.5 54S45 48.4 45 41.5 39.4 29 32.5 29H27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 42a6 6 0 0 1 12 0H28Z" fill="#FFD27F"/></svg>
+    <svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><clipPath id="bmc"><rect width="1024" height="1024" rx="300"/></clipPath><mask id="bmg" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="102" y="382" width="820" height="260" rx="130" fill="#fff"/><rect x="261" y="322" width="78" height="220" rx="39" fill="#000"/><rect x="431" y="322" width="78" height="220" rx="39" fill="#000"/><rect x="601" y="322" width="78" height="220" rx="39" fill="#000"/><rect x="761" y="322" width="78" height="380" rx="39" fill="#000"/></mask></defs><g clip-path="url(#bmc)"><rect width="1024" height="1024" fill="#1A0E0A"/><rect width="1024" height="1024" fill="#FF4D2E" mask="url(#bmg)"/></g></svg>
     <span>before<em>monday</em></span>
   </a>
   <button id="theme" aria-label="Açık / koyu tema">Tema</button>
@@ -59,6 +60,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 <style>
 .wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 48px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:18px;position:sticky;top:8px;z-index:2}
+.strip[hidden]{display:none}
 .strip div{display:flex;flex-direction:column}
 .strip span{font-size:13px;color:var(--muted)}
 .strip b{font-size:clamp(15px,2.6vw,20px)}
@@ -339,7 +341,7 @@ function final(){
     <p class="muted" style="font-size:14px;margin-top:6px">Videodaki Kaan ilk gün üç Munger kararını birden aldı; oyunda her çeyrek tek karar alabiliyorsun.</p>
     <div class="row"><button class="primary" id="again">Tekrar oyna</button><button id="copy">Sonucu kopyala</button></div>
     <p class="muted" id="copied" style="font-size:14px;margin-top:8px"></p>
-    <div class="cta"><h3>Peki senin Güvenlik Günün kaç?</h3><p class="muted">Before Monday, gelirin bugün dursa kaç gün dayanacağını gösterir ve her kararın bu sayıyı nasıl değiştirdiğini önceden hesaplar.</p><div class="row"><a class="btn primary" href="../../?lang=tr#early-access">Erken erişime katıl</a></div></div>
+    <div class="cta"><h3>Peki senin Güvenlik Günün kaç?</h3><p class="muted">Before Monday, gelirin bugün dursa kaç gün dayanacağını gösterir ve her kararın bu sayıyı nasıl değiştirdiğini önceden hesaplar.</p><div class="row"><a class="btn primary" href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" target="_blank" rel="noopener">App Store’dan indir</a></div></div>
   </section>`;
   $('again').onclick=()=>{last=null;intro();scrollTo({top:0})};
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('copied').textContent='Kopyalandı.'}catch(e){$('copied').textContent=share}};

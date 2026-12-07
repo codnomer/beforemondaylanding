@@ -35,7 +35,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/svg+xml" href="assets/beforemonday-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/beforemonday-appicon-dark.svg" />
+  <link rel="apple-touch-icon" href="assets/beforemonday-appicon-1024-dark.png" />
 
   <!-- Hikâye sayfasına özel, styles.css'teki tasarım değişkenlerini kullanan
        yerleşim: makale genişliği, tarih satırı, dev istatistik, alıntı. -->
@@ -189,7 +190,7 @@
   <!-- ====== NAV ====== -->
   <header class="nav">
     <a class="logo" href="index.html">
-      <img class="logo-mark" src="assets/beforemonday-mark.svg" alt="" width="36" height="36" />
+      <img class="logo-mark" src="assets/beforemonday-appicon-dark.svg" alt="" width="36" height="36" />
       <span class="logo-text">before<em>monday</em></span>
     </a>
     <nav class="nav-links">
@@ -204,7 +205,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9l-2.1 2.1m-10 10-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <button class="icon-btn lang-btn" id="langToggle" aria-label="Change language">TR</button>
-      <a href="index.html#early-access" class="btn btn-sm btn-primary" data-i18n="nav_cta">Early access</a>
+      <a href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" class="btn btn-sm btn-primary" target="_blank" rel="noopener" data-i18n="nav_cta">Download</a>
     </div>
   </header>
 
@@ -250,8 +251,8 @@
       <div class="final-card reveal">
         <h2 class="section-title" data-i18n="cta_h">Know your number. Before Monday.</h2>
         <p class="final-sub" data-i18n="cta_sub">Find out how many days you'd last — before the Monday that tests it arrives.</p>
-        <a href="index.html#early-access" class="btn btn-primary" data-i18n="join_btn">Join early access</a>
-        <p class="form-note" data-i18n="cta_note" style="margin-top:18px;">Be first in line. No spam — just the launch. 🚀</p>
+        <a href="https://apps.apple.com/us/app/before-monday-spend-simulator/id6797879659" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="cta_download">Download on the App Store</a>
+        <p class="form-note" data-i18n="cta_note" style="margin-top:18px;">Now on iPhone. Android coming soon.</p>
       </div>
       <a class="story-back" href="index.html" data-i18n="back_home">← Back to Before Monday</a>
     </section>
@@ -260,7 +261,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <a class="logo" href="index.html">
-        <img class="logo-mark" src="assets/beforemonday-mark.svg" alt="" width="36" height="36" />
+        <img class="logo-mark" src="assets/beforemonday-appicon-dark.svg" alt="" width="36" height="36" />
         <span class="logo-text">before<em>monday</em></span>
       </a>
       <p data-i18n="footer_tag">© 2026 Before Monday. Not financial advice — financial clarity.</p>
@@ -281,7 +282,7 @@
         nav_features: 'Features',
         nav_app: 'The app',
         nav_game: 'Game',
-        nav_cta: 'Early access',
+        nav_cta: 'Download',
         story_eyebrow: 'A TRUE STORY — AND MAYBE YOURS',
         story_dateline: '19 OCTOBER 1987',
         story_lead: "On a single Monday, the world's markets lost almost a quarter of their value. Fortunes that were real on Friday were gone by lunchtime. It became the most famous Monday in financial history — and its lesson has nothing to do with the stock market.",
@@ -301,7 +302,8 @@
         cta_h: 'Know your number. Before Monday.',
         cta_sub: "Find out how many days you'd last — before the Monday that tests it arrives.",
         join_btn: 'Join early access',
-        cta_note: 'Be first in line. No spam — just the launch. 🚀',
+        cta_download: 'Download on the App Store',
+        cta_note: 'Now on iPhone. Android coming soon.',
         back_home: '← Back to Before Monday',
         footer_tag: '© 2026 Before Monday. Not financial advice — financial clarity.'
       },
@@ -312,7 +314,7 @@
         nav_features: 'Özellikler',
         nav_app: 'Uygulama',
         nav_game: 'Oyun',
-        nav_cta: 'Erken erişim',
+        nav_cta: 'İndir',
         story_eyebrow: 'GERÇEK BİR HİKÂYE — BELKİ DE SENİNKİ',
         story_dateline: '19 EKİM 1987',
         story_lead: 'Tek bir pazartesi günü, dünya borsaları değerinin neredeyse dörtte birini kaybetti. Cuma günü gerçek olan servetler, öğlene kalmadan yok oldu. Bu, finans tarihinin en ünlü pazartesisi oldu — ve dersinin borsayla hiçbir ilgisi yok.',
@@ -332,7 +334,8 @@
         cta_h: 'Sayını bil. Pazartesiden önce.',
         cta_sub: 'Onu sınayacak pazartesi gelmeden önce, kaç gün dayanacağını öğren.',
         join_btn: 'Erken erişime katıl',
-        cta_note: 'İlk çıkanlardan ol. Spam yok, sadece lansman haberi. 🚀',
+        cta_download: 'App Store’dan indir',
+        cta_note: 'Şimdi iPhone’da. Android yakında.',
         back_home: '← Before Monday’e dön',
         footer_tag: '© 2026 Before Monday. Finansal tavsiye değil — finansal netlik.'
       }

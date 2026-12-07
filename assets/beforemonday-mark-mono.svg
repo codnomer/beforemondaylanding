@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Before Monday monochrome logo mark</title>
-  <desc id="desc">A single-color rising sun inside an open lowercase b.</desc>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="#1A0E0A"/>
-  <path d="M20 15v26.5C20 48.4 25.6 54 32.5 54S45 48.4 45 41.5 39.4 29 32.5 29H27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M28 42a6 6 0 0 1 12 0H28Z" fill="#fff"/>
-  <path d="M27 42h14" fill="none" stroke="#1A0E0A" stroke-width="2.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 34 84 32" width="840" height="320" role="img" aria-label="Before Monday mark, monochrome">
+  <title>Before Monday</title>
+  <defs>
+    <mask id="bmm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect x="8" y="40" width="84" height="20" rx="10" fill="#fff"/>
+      <rect x="26" y="36" width="8" height="16" rx="4" fill="#000"/>
+      <rect x="42" y="36" width="8" height="16" rx="4" fill="#000"/>
+      <rect x="58" y="36" width="8" height="16" rx="4" fill="#000"/>
+      <rect x="74" y="34" width="8" height="32" rx="4" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="0" y="30" width="100" height="40" fill="#1A0E0A" mask="url(#bmm)"/>
 </svg>
